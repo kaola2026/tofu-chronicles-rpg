@@ -1,0 +1,291 @@
+extends SceneTree
+
+const Growth = preload("res://rpg/growth.gd")
+const Session = preload("res://rpg/session.gd")
+const Skills = preload("res://rpg/skills.gd")
+const Store = preload("res://rpg/store.gd")
+
+var failures := 0
+
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		printerr("FAIL " + message)
+		failures += 1
+
+func _init() -> void:
+	_new_game_has_no_chapter_marks()
+	_costs_and_routes()
+	_copper_mail_requires_residual()
+	_chitin_requires_heat()
+	_cloth_robe_etches_spring()
+	_bark_requires_spring()
+	_iron_etches_wall_sense()
+	_shield_requires_wall_sense()
+	_budget_and_known()
+	_starting_etch_unchanged()
+	_old_saves()
+	print("RPG ETCHLOOT " + ("OK" if failures == 0 else "FAIL"))
+	quit(0 if failures == 0 else 1)
+
+func _give(p: Dictionary, kind: String) -> int:
+	var uid := int(p.next_uid)
+	p.inventory.append({"uid": uid, "kind": kind})
+	p.next_uid = uid + 1
+	return uid
+
+func _know(p: Dictionary, id: String) -> void:
+	if not id in p.marks:
+		p.marks.append(id)
+		p.levels[id] = 1
+
+func _kinds(p: Dictionary) -> Array:
+	var out: Array = []
+	for it in p.inventory:
+		out.append(it.kind)
+	return out
+
+func _new_game_has_no_chapter_marks() -> void:
+	var p := Growth.fresh()
+	check(p.schema == 4 and p.marks.is_empty(), "新档不赠送任何印记")
+	check(Skills.actions(p) == ["strike"], "新档开局只有重击")
+	check(not "heat_conduct" in p.marks and not "tide_open" in p.marks and not "residual_favor" in p.marks, "新档没有导热、潮热开甲或余烬亲地")
+	check(not "spring_trail" in p.marks and not "wall_sense" in p.marks and not "guard_flow" in p.marks, "新档没有涌泉、撞墙识破或守势")
+	check(_kinds(p) == ["leather", "helm", "copper_dagger"] and p.equipped == [1, 2], "开局仍是皮甲、铁盔已穿，铜匕首未穿")
+	check(Growth.etch_block(p, "copper_mail") == "需先学会余烬亲地", "未学余烬亲地时铜甲析构是锁定的")
+	check(Growth.etch_block(p, "chitin") == "需先学会导热", "未学导热时甲壳析构是锁定的")
+	check(Growth.etch_block(p, "cloth_robe") == "", "未学其他印记时布袍仍可析构")
+	check(Growth.etch_block(p, "bark") == "需先学会涌泉", "未学涌泉时树皮析构是锁定的")
+	check(Growth.etch_block(p, "iron") == "", "未学其他印记时铁甲仍可析构")
+	check(Growth.etch_block(p, "shield") == "需先学会撞墙识破", "未学撞墙识破时木盾析构是锁定的")
+
+func _costs_and_routes() -> void:
+	var copper: Dictionary = Growth.gear_spec("copper_mail")
+	var shell: Dictionary = Growth.gear_spec("chitin")
+	var leather: Dictionary = Growth.gear_spec("leather")
+	var robe: Dictionary = Growth.gear_spec("cloth_robe")
+	var bark: Dictionary = Growth.gear_spec("bark")
+	var iron: Dictionary = Growth.gear_spec("iron")
+	var shield: Dictionary = Growth.gear_spec("shield")
+	check(int(copper.cost) == 4 and str(copper.slot) == "body" and str(copper.mark) == "heat_conduct", "铜甲仍是躯甲 cost 4，析构得到导热")
+	check(int(shell.cost) == 1 and str(shell.slot) == "body" and str(shell.mark) == "tide_open", "甲壳仍是躯甲 cost 1，析构得到潮热开甲")
+	check(str(leather.mark) == "wind" and "拆去躯甲" in str(leather.route), "拾来的皮甲仍走原来的风推路线")
+	check("导热" in str(copper.route) or "热" in str(copper.route), "铜甲析构说明提到导热习性")
+	check("甲壳" in str(shell.route) or "开甲" in str(shell.route), "甲壳析构说明提到开甲习性")
+	check(int(robe.cost) == 2 and str(robe.slot) == "body" and str(robe.mark) == "spring_trail", "布袍是躯甲 cost 2，析构得到涌泉")
+	check(int(bark.cost) == 3 and str(bark.slot) == "body" and str(bark.mark) == "residual_favor", "树皮是躯甲 cost 3，析构得到余烬亲地")
+	check(int(iron.cost) == 4 and str(iron.slot) == "body" and str(iron.mark) == "wall_sense", "铁甲是躯甲 cost 4，析构得到撞墙识破")
+	check(str(iron.mark) != "heat_conduct", "铁甲不复用铜甲的导热")
+	check(str(copper.mark) == "heat_conduct", "铜甲仍是导热")
+	check(int(shield.cost) == 3 and str(shield.slot) == "body" and str(shield.mark) == "guard_flow", "木盾是躯甲 cost 3，析构得到守势")
+	check("涌泉" in str(robe.route) and "交出" in str(robe.route), "布袍析构说明提到交出装备换涌泉")
+	check("余烬亲地" in str(bark.route), "树皮析构说明提到余烬亲地")
+	check("撞墙识破" in str(iron.route) and not "导热" in str(iron.route), "铁甲析构说明提到撞墙识破，不写导热")
+	check("守势" in str(shield.route), "木盾析构说明提到守势")
+
+func _copper_mail_requires_residual() -> void:
+	var p := Growth.fresh()
+	var uid := _give(p, "copper_mail")
+	var kept: Array = p.inventory.duplicate(true)
+	var why := Growth.command(p, "etch:%d" % uid)
+	check(why == "需先学会余烬亲地", "没有余烬亲地时不能析构铜甲")
+	check(p.inventory == kept and not "heat_conduct" in p.marks, "锁定时不会消耗铜甲，也不会学会导热")
+	check(Growth.validate(p), "锁定失败后档案仍有效")
+	_know(p, "residual_favor")
+	check(Growth.etch_block(p, "copper_mail") == "", "学会余烬亲地后铜甲可以析构")
+	check(Growth.command(p, "etch:%d" % uid) == "", "有余烬亲地后可以析构铜甲")
+	check(Growth.item(p, uid).is_empty() and not "copper_mail" in _kinds(p), "析构会消耗这件铜甲")
+	check("heat_conduct" in p.marks and int(p.levels.heat_conduct) == 1, "析构后永久学会导热 Lv1")
+	check("heat_conduct" in p.slots, "技能预算足够时导热会自动装配")
+	check(not uid in p.equipped, "析构后不会把铜甲留在已穿栏")
+	check(Growth.validate(p), "学会导热后档案仍有效")
+
+func _chitin_requires_heat() -> void:
+	var p := Growth.fresh()
+	var uid := _give(p, "chitin")
+	var kept: Array = p.inventory.duplicate(true)
+	check(Growth.command(p, "etch:%d" % uid) == "需先学会导热", "没有导热时不能析构甲壳")
+	check(p.inventory == kept and not "tide_open" in p.marks, "锁定时不会消耗甲壳")
+	_know(p, "residual_favor")
+	check(Growth.command(p, "etch:%d" % uid) == "需先学会导热", "只有余烬亲地仍不能析构甲壳")
+	check(p.inventory == kept, "仍缺导热时甲壳还在")
+	_know(p, "heat_conduct")
+	check(Growth.etch_block(p, "chitin") == "", "学会导热后甲壳可以析构")
+	check(Growth.command(p, "etch:%d" % uid) == "", "有导热后可以析构甲壳")
+	check(Growth.item(p, uid).is_empty() and "tide_open" in p.marks and int(p.levels.tide_open) == 1, "析构甲壳后学会潮热开甲 Lv1")
+	check("tide_open" in p.slots, "预算足够时潮热开甲会自动装配")
+	check(Growth.validate(p), "学会潮热开甲后档案仍有效")
+
+func _cloth_robe_etches_spring() -> void:
+	var p := Growth.fresh()
+	var uid := _give(p, "cloth_robe")
+	check(Growth.etch_block(p, "cloth_robe") == "", "布袍没有额外前置")
+	check(Growth.command(p, "etch:%d" % uid) == "", "开局即可析构布袍")
+	check(Growth.item(p, uid).is_empty() and not "cloth_robe" in _kinds(p), "析构会消耗这件布袍")
+	check("spring_trail" in p.marks and int(p.levels.spring_trail) == 1, "析构后永久学会涌泉 Lv1")
+	check("spring_trail" in p.slots, "技能预算足够时涌泉会自动装配")
+	check(not uid in p.equipped, "析构后不会把布袍留在已穿栏")
+	check(Growth.validate(p), "学会涌泉后档案仍有效")
+
+func _bark_requires_spring() -> void:
+	var p := Growth.fresh()
+	var uid := _give(p, "bark")
+	var kept: Array = p.inventory.duplicate(true)
+	check(Growth.command(p, "etch:%d" % uid) == "需先学会涌泉", "没有涌泉时不能析构树皮")
+	check(p.inventory == kept and not "residual_favor" in p.marks, "锁定时不会消耗树皮，也不会学会余烬亲地")
+	check(Growth.validate(p), "锁定失败后档案仍有效")
+	_know(p, "wall_sense")
+	check(Growth.command(p, "etch:%d" % uid) == "需先学会涌泉", "只会撞墙识破仍不能析构树皮")
+	check(p.inventory == kept, "仍缺涌泉时树皮还在")
+	_know(p, "spring_trail")
+	check(Growth.etch_block(p, "bark") == "", "学会涌泉后树皮可以析构")
+	check(Growth.command(p, "etch:%d" % uid) == "", "有涌泉后可以析构树皮")
+	check(Growth.item(p, uid).is_empty() and not "bark" in _kinds(p), "析构会消耗这件树皮")
+	check("residual_favor" in p.marks and int(p.levels.residual_favor) == 1, "析构后永久学会余烬亲地 Lv1")
+	check("residual_favor" in p.slots, "预算足够时余烬亲地会自动装配")
+	check(Growth.validate(p), "学会余烬亲地后档案仍有效")
+
+func _iron_etches_wall_sense() -> void:
+	var p := Growth.fresh()
+	var uid := _give(p, "iron")
+	check(str(Growth.gear_spec("iron").mark) == "wall_sense" and str(Growth.gear_spec("copper_mail").mark) == "heat_conduct", "铁甲是撞墙识破，铜甲仍是导热")
+	check(Growth.etch_block(p, "iron") == "", "铁甲没有额外前置")
+	check(Growth.command(p, "etch:%d" % uid) == "", "开局即可析构铁甲")
+	check(Growth.item(p, uid).is_empty() and not "iron" in _kinds(p), "析构会消耗这面铁甲")
+	check("wall_sense" in p.marks and not "heat_conduct" in p.marks and int(p.levels.wall_sense) == 1, "析构铁甲后学会撞墙识破 Lv1，不会得到导热")
+	check("wall_sense" in p.slots, "预算足够时撞墙识破会自动装配")
+	check(Growth.validate(p), "学会撞墙识破后档案仍有效")
+
+func _shield_requires_wall_sense() -> void:
+	var p := Growth.fresh()
+	var uid := _give(p, "shield")
+	var kept: Array = p.inventory.duplicate(true)
+	check(Growth.command(p, "etch:%d" % uid) == "需先学会撞墙识破", "没有撞墙识破时不能析构木盾")
+	check(p.inventory == kept and not "guard_flow" in p.marks, "锁定时不会消耗木盾")
+	_know(p, "spring_trail")
+	check(Growth.command(p, "etch:%d" % uid) == "需先学会撞墙识破", "只有涌泉仍不能析构木盾")
+	check(p.inventory == kept, "仍缺撞墙识破时木盾还在")
+	_know(p, "wall_sense")
+	check(Growth.etch_block(p, "shield") == "", "学会撞墙识破后木盾可以析构")
+	check(Growth.command(p, "etch:%d" % uid) == "", "有撞墙识破后可以析构木盾")
+	check(Growth.item(p, uid).is_empty() and "guard_flow" in p.marks and int(p.levels.guard_flow) == 1, "析构木盾后学会守势 Lv1")
+	check("guard_flow" in p.slots, "预算足够时守势会自动装配")
+	check(Growth.validate(p), "学会守势后档案仍有效")
+
+func _budget_and_known() -> void:
+	var p := Growth.fresh()
+	_know(p, "residual_favor")
+	p.skill_budget = 0
+	var uid := _give(p, "copper_mail")
+	check(Growth.command(p, "etch:%d" % uid) == "", "预算不足时仍可析构铜甲")
+	check("heat_conduct" in p.marks and int(p.levels.heat_conduct) == 1, "预算不足时仍学会导热 Lv1")
+	check(not "heat_conduct" in p.slots, "预算不足时不会自动装配导热")
+	var again := _give(p, "copper_mail")
+	var count: int = p.inventory.size()
+	check(Growth.command(p, "etch:%d" % again) == "已学会该印记，不消耗重复装备", "已知导热时不会再消耗铜甲")
+	check(p.inventory.size() == count and "copper_mail" in _kinds(p), "重复析构不会吞掉第二件铜甲")
+	p.skill_budget = 8
+	var shell := _give(p, "chitin")
+	check(Growth.command(p, "etch:%d" % shell) == "", "已有导热时可以析构甲壳")
+	check("tide_open" in p.marks and int(p.levels.tide_open) == 1, "析构甲壳后学会潮热开甲")
+	var extra := _give(p, "chitin")
+	count = p.inventory.size()
+	check(Growth.command(p, "etch:%d" % extra) == "已学会该印记，不消耗重复装备" and p.inventory.size() == count, "已知潮热开甲时不消耗重复甲壳")
+	# 已退休的印记同样不消耗。
+	var q := Growth.fresh()
+	_know(q, "residual_favor")
+	_know(q, "heat_conduct")
+	q.marks.erase("heat_conduct")
+	q.levels.erase("heat_conduct")
+	q.retired.heat_conduct = 10
+	var leftover := _give(q, "copper_mail")
+	count = q.inventory.size()
+	check(Growth.command(q, "etch:%d" % leftover) == "已学会该印记，不消耗重复装备" and q.inventory.size() == count, "已退休的导热也不再消耗铜甲")
+	# 第二章护甲：预算不足仍可学、不自动装配；已知或已退休不消耗。
+	var r := Growth.fresh()
+	r.skill_budget = 0
+	var robe := _give(r, "cloth_robe")
+	check(Growth.command(r, "etch:%d" % robe) == "", "预算不足时仍可析构布袍")
+	check("spring_trail" in r.marks and int(r.levels.spring_trail) == 1, "预算不足时仍学会涌泉 Lv1")
+	check(not "spring_trail" in r.slots, "预算不足时不会自动装配涌泉")
+	var robe2 := _give(r, "cloth_robe")
+	count = r.inventory.size()
+	check(Growth.command(r, "etch:%d" % robe2) == "已学会该印记，不消耗重复装备", "已知涌泉时不会再消耗布袍")
+	check(r.inventory.size() == count and "cloth_robe" in _kinds(r), "重复析构不会吞掉第二件布袍")
+	var bark_uid := _give(r, "bark")
+	check(Growth.command(r, "etch:%d" % bark_uid) == "", "已有涌泉且预算不足时仍可析构树皮")
+	check("residual_favor" in r.marks and not "residual_favor" in r.slots, "预算不足时仍学会余烬亲地但不自动装配")
+	var bark2 := _give(r, "bark")
+	count = r.inventory.size()
+	check(Growth.command(r, "etch:%d" % bark2) == "已学会该印记，不消耗重复装备" and r.inventory.size() == count, "已知余烬亲地时不消耗重复树皮")
+	var i := Growth.fresh()
+	i.skill_budget = 0
+	var iron_uid := _give(i, "iron")
+	check(Growth.command(i, "etch:%d" % iron_uid) == "", "预算不足时仍可析构铁甲")
+	check("wall_sense" in i.marks and not "heat_conduct" in i.marks and not "wall_sense" in i.slots, "预算不足时仍学会撞墙识破，不装配，也不得到导热")
+	var iron2 := _give(i, "iron")
+	count = i.inventory.size()
+	check(Growth.command(i, "etch:%d" % iron2) == "已学会该印记，不消耗重复装备" and i.inventory.size() == count, "已知撞墙识破时不消耗重复铁甲")
+	var sh := _give(i, "shield")
+	check(Growth.command(i, "etch:%d" % sh) == "", "已有撞墙识破且预算不足时仍可析构木盾")
+	check("guard_flow" in i.marks and not "guard_flow" in i.slots, "预算不足时仍学会守势但不自动装配")
+	var sh2 := _give(i, "shield")
+	count = i.inventory.size()
+	check(Growth.command(i, "etch:%d" % sh2) == "已学会该印记，不消耗重复装备" and i.inventory.size() == count, "已知守势时不消耗重复木盾")
+	var retired_spring := Growth.fresh()
+	_know(retired_spring, "spring_trail")
+	retired_spring.marks.erase("spring_trail")
+	retired_spring.levels.erase("spring_trail")
+	retired_spring.retired.spring_trail = 10
+	var leftover_robe := _give(retired_spring, "cloth_robe")
+	count = retired_spring.inventory.size()
+	check(Growth.command(retired_spring, "etch:%d" % leftover_robe) == "已学会该印记，不消耗重复装备" and retired_spring.inventory.size() == count, "已退休的涌泉也不再消耗布袍")
+	var retired_wall := Growth.fresh()
+	_know(retired_wall, "wall_sense")
+	retired_wall.marks.erase("wall_sense")
+	retired_wall.levels.erase("wall_sense")
+	retired_wall.retired.wall_sense = 10
+	var leftover_iron := _give(retired_wall, "iron")
+	count = retired_wall.inventory.size()
+	check(Growth.command(retired_wall, "etch:%d" % leftover_iron) == "已学会该印记，不消耗重复装备" and retired_wall.inventory.size() == count, "已退休的撞墙识破也不再消耗铁甲")
+
+func _starting_etch_unchanged() -> void:
+	var p := Growth.fresh()
+	check(Growth.command(p, "etch:1") == "" and "wind" in p.marks and int(p.levels.wind) == 1 and "wind" in p.slots, "开局皮甲仍可析构成风推")
+	check(Growth.item(p, 1).is_empty() and not 1 in p.equipped, "析构皮甲仍会消耗实物")
+	check(Growth.command(p, "etch:2") == "" and "earthwall" in p.marks, "开局铁盔仍可析构成土墙")
+	check(Growth.command(p, "etch:3") == "" and "bolt" in p.marks, "开局铜匕首仍可析构成雷击")
+	check(Growth.validate(p), "三条原有析构路线之后档案仍有效")
+	# 新档皮甲路线未被改成导热。
+	var q := Growth.fresh()
+	check(str(Growth.gear_spec("leather").mark) == "wind" and str(Growth.gear_spec("helm").mark) == "earthwall" and str(Growth.gear_spec("copper_dagger").mark) == "bolt", "开局三件的析构印记没有改")
+
+func _old_saves() -> void:
+	var raw := FileAccess.get_file_as_string("res://tests/fixtures/v4_exact_profile.json")
+	var old: Dictionary = JSON.parse_string(raw)
+	var old_slots: Array = old.slots.duplicate()
+	var old_cleared: Array = old.cleared.duplicate()
+	var old_marks: Array = old.marks.duplicate()
+	check(Growth.validate(old) and int(old.schema) == 4, "既有 schema4 夹具仍通过校验")
+	check(old.slots == old_slots and old.cleared == old_cleared and old.marks == old_marks, "旧档技能和已领关卡不会被清掉")
+	var world: Dictionary = Session.decode(old.continuum)
+	Session.sync_build(world, old)
+	check(Session.valid(world), "没有新装备键的旧档仍有效")
+	# 库存里已有铜甲或甲壳的档，只是多了析构路线。
+	var p := Growth.fresh()
+	var uid := _give(p, "copper_mail")
+	p.continuum = Session.encode(Session.decode(p.continuum))
+	check(Growth.validate(p) and str(Growth.gear_spec("copper_mail").mark) == "heat_conduct", "已拾铜甲的档只是多了析构路线，不会被抹掉")
+	check(Growth.item(p, uid).kind == "copper_mail", "已拾铜甲仍在库存")
+	# 库存里已有第二章护甲的档，只是多了析构路线。
+	var held := Growth.fresh()
+	var robe_uid := _give(held, "cloth_robe")
+	var bark_uid := _give(held, "bark")
+	var iron_uid := _give(held, "iron")
+	var shield_uid := _give(held, "shield")
+	var held_marks: Array = held.marks.duplicate()
+	held.continuum = Session.encode(Session.decode(held.continuum))
+	check(Growth.validate(held), "已拾布袍、树皮、铁甲、木盾的档仍通过校验")
+	check(str(Growth.gear_spec("cloth_robe").mark) == "spring_trail" and str(Growth.gear_spec("bark").mark) == "residual_favor" and str(Growth.gear_spec("iron").mark) == "wall_sense" and str(Growth.gear_spec("shield").mark) == "guard_flow", "旧档只是多了这四条析构路线，不会被抹掉")
+	check(str(Growth.gear_spec("iron").mark) != "heat_conduct" and str(Growth.gear_spec("copper_mail").mark) == "heat_conduct", "旧档里铁甲仍是撞墙识破，铜甲仍是导热")
+	check(Growth.item(held, robe_uid).kind == "cloth_robe" and Growth.item(held, bark_uid).kind == "bark" and Growth.item(held, iron_uid).kind == "iron" and Growth.item(held, shield_uid).kind == "shield", "已拾的第二章护甲仍在库存")
+	check(held.marks == held_marks, "旧档不会因此被赠送印记")

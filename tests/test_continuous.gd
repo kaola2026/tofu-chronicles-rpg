@@ -1,0 +1,100 @@
+extends SceneTree
+const Growth = preload("res://rpg/growth.gd")
+const Session = preload("res://rpg/session.gd")
+const Rules = preload("res://core/rules.gd")
+const Store = preload("res://rpg/store.gd")
+const Chapters = preload("res://rpg/chapters.gd")
+var failures := 0
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		printerr("FAIL " + message)
+		failures += 1
+func _init() -> void:
+	var p := Growth.fresh()
+	check(p.schema == 4 and Growth.validate(p), "最新唯一世界档案有效")
+	Growth.command(p, "study:magic_art")
+	for i in 4:
+		Growth.command(p, "train:magic_art")
+	Growth.command(p, "slot:magic_art")
+	var s: Dictionary = Session.decode(p.continuum)
+	Chapters.open(s, 2)
+	Session.sync_build(s, p)
+	var board: Array = s.tiles
+	var hero: Dictionary = Rules.unit(s, "hero")
+	var foe: Dictionary = Rules.unit(s, "world_foe_0")
+	var remote: Dictionary = Rules.unit(s, "world_foe_3")
+	var distant: Vector2i = remote.pos
+	var cast := Session.apply(s, p, {"type": "skill", "id": "hero", "skill": "splash", "target": Vector2i(4, 3)})
+	check(cast.ok and s.tiles[3][4].st.has("wet") and s.continuity.phase == "explore", "探索直接使用原水泼，改变同Board")
+	check(is_same(board, s.tiles) and is_same(hero, Rules.unit(s, "hero")), "实体与Board没有复制重建")
+	var path := [Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(7, 3)]
+	check(Session.apply(s, p, {"type": "move", "id": "hero", "path": path}).ok, "正常逐格移动")
+	check(s.continuity.phase == "combat" and hero.pos == Vector2i(6, 3) and s.continuity.engaged == [foe.id], "逐步检查距离3发现，路径当场停下")
+	check(is_same(hero, Rules.unit(s, "hero")) and is_same(board, s.tiles) and hero.spent_move > 0, "发现保留站位与已走预算")
+	var native := s.duplicate(true)
+	var action := {"type": "skill", "id": "hero", "skill": "bolt", "target": foe.pos}
+	var expected := Rules.apply(native, action)
+	var actual := Session.apply(s, p, action)
+	check(expected.ok and actual.ok and foe.hp == Rules.unit(native, foe.id).hp and hero.acted, "首次攻击按原规则恰好执行一次")
+	check(Session.escape(s, p) != "", "近敌不能按钮清空危险")
+	Session.end_turn(s, p)
+	check(remote.pos == distant and not remote.id in s.continuity.engaged, "远敌实体保留而不参与AI")
+	p.continuum = Session.encode(s)
+	check(Store.save_profile(p) == OK, "完整战中保存")
+	var loaded := Store.load_profile()
+	var again: Dictionary = Session.decode(loaded.profile.continuum)
+	Chapters.open(again, 2)
+	check(loaded.ok and again == s and loaded.profile.active == 0, "精确恢复坐标生命甲损地形回合及锁定")
+	var before := var_to_str(p)
+	check(Growth.command(p, "slot:magic_art") != "" and var_to_str(p) == before, "战中锁build")
+	var unordered := Growth.fresh()
+	var open_world: Dictionary = Session.decode(unordered.continuum)
+	Chapters.open(open_world, 2)
+	Rules.unit(open_world, "world_foe_3").hp = 0
+	Session.settle(open_world, unordered)
+	unordered.continuum = Session.encode(open_world)
+	check(unordered.cleared == [3] and Growth.validate(unordered), "开放地图可先胜第四敌，首胜不强绑旧关卡前缀")
+	var aggressive := Growth.fresh()
+	Growth.command(aggressive, "etch:3")
+	var direct: Dictionary = Session.decode(aggressive.continuum)
+	Chapters.open(direct, 2)
+	Session.sync_build(direct, aggressive)
+	Rules.unit(direct, "hero").pos = Vector2i(5, 3)
+	var original: Dictionary = direct.duplicate(true)
+	var first := {"type": "skill", "id": "hero", "skill": "bolt", "target": Vector2i(9, 3), "aim": "miss"}
+	Rules.apply(original, first)
+	check(Session.apply(direct, aggressive, first).ok and direct.continuity.phase == "combat", "视距外4格主动实际攻击，即使打空也卷入目标")
+	var dh: Dictionary = Rules.unit(direct, "hero")
+	var oh: Dictionary = Rules.unit(original, "hero")
+	var df: Dictionary = Rules.unit(direct, "world_foe_0")
+	var of: Dictionary = Rules.unit(original, "world_foe_0")
+	check(dh.hp == oh.hp and df.hp == of.hp and dh.pos == oh.pos and df.pos == of.pos and dh.acted and oh.acted and direct.tiles == original.tiles and direct.round == original.round, "主动第一击不吞/不重复、不重置生命甲损环境预算")
+	var fresh := Growth.fresh()
+	var blocked: Dictionary = Session.decode(fresh.continuum)
+	Chapters.open(blocked, 2)
+	Rules.unit(blocked, "hero").pos = Vector2i(6, 3)
+	blocked.tiles[3][7] = {"type": "wall", "st": {}}
+	Session.detect(blocked)
+	check(blocked.continuity.phase == "explore", "墙遮挡敌人发现")
+	blocked.tiles[3][7].type = "floor"
+	Session.detect(blocked)
+	check(blocked.continuity.phase == "combat", "同一堵墙去掉立即改变视野")
+	Rules.unit(blocked, "world_foe_1").pos = Vector2i(6, 5)
+	Session.detect(blocked)
+	check("world_foe_1" in blocked.continuity.engaged and not "world_foe_3" in blocked.continuity.engaged, "增援只加入新进入发现范围者")
+	for id in blocked.continuity.engaged:
+		Rules.unit(blocked, id).hp = 0
+	var last: Vector2i = Rules.unit(blocked, "hero").pos
+	Session.settle(blocked, fresh)
+	check(blocked.continuity.phase == "explore" and Rules.unit(blocked, "hero").pos == last and Rules.unit(blocked, "world_foe_3").hp > 0, "局部胜利不包括远敌且原地继续探索")
+	var count: int = fresh.inventory.size()
+	Session.settle(blocked, fresh)
+	check(fresh.inventory.size() == count, "尸体与奖励唯一，不反复领奖")
+	Rules.unit(blocked, "hero").hp = 0
+	Session.settle(blocked, fresh)
+	check(blocked.continuity.phase == "downed", "死亡不自动重置世界")
+	check(Session.rescue(blocked, fresh) == "" and Rules.unit(blocked, "world_foe_0").hp == 0, "显式救援不复活敌人")
+	fresh.continuum = Session.encode(blocked)
+	check(Store.save_profile(fresh) == OK and Session.decode(Store.load_profile().profile.continuum) == blocked, "再次存取保留死亡与救援后世界")
+	print("CONTINUOUS MODEL " + ("OK" if failures == 0 else "FAIL"))
+	quit(0 if failures == 0 else 1)
