@@ -1,0 +1,220 @@
+{
+ "_doc": "一局结构参数。map: 节点图(rows 行数不含 Boss,cols 列数,paths 路径数,weights 中间行节点类型权重,first/last 首行/末行固定类型,no_elite_before 前几行不出精英)。party_cap 队伍上限(幼体不占)。start_companions 开局随行者(里程碑为展示队伍设1,设计值0)。gold: 各来源金币[min,max]。shop: 价格与货架。camp: 营地。xp: 经验与升级。egg.on_slam: drop(掉在原地,我方踩上拾取)/break。ai_egg_bias: 敌人追持蛋者偏好。chest_relic_chance: 宝箱出遗物概率。 map.guarantee: {类型: 最早行} 每张图至少一个该类型节点(没有则把该行起的一个战斗节点改成它)。 floors: 每层的主题池与金币倍率(现3层:郊外→废墟/湿地→古战场/冰原)。start_companions: 开局随行者数量(数据开关,设计值0,当前1)。 camp.repair: 营地第三个选项「修理」(修好全队破损装备)。shop.price.repair_each: 商店修理服务每件价格(有破损时才上架)。破损装备不会战后自动修好。 ai_exposed_bias: 敌人选目标时把处于破绽的对手视为近这么多格(敌方也会追击破绽)。 camp.repair_pieces: 营地手工修理件数上限。shop.gem/price.gem: 宝石货架。gems: 宝石表。socket: 镶嵌/取下价格与升级顺带修理加价。floors[].map 可按层覆盖权重,并用 min_shop/min_chest/min_event 与 shop_per_path/chest_per_path/event_per_path 保证每条路有店、箱、事件。shop.match_mult: 同系遗物标价倍率。battle_relic_chance: 普通战掉遗物概率。",
+ "party_cap": 4,
+ "start_companions": 1,
+ "recruit_choices": 3,
+ "camp": {
+  "heal_ratio": 0.5,
+  "restore_cap": true,
+  "repair": true,
+  "repair_pieces": 2,
+  "relic_swap": true,
+  "_doc": "rest 回复 heal_ratio;mend 恢复上限与残疾;repair = 手工修理:最多修 repair_pieces 件破损装备(修好的仍是受损/凹痕,可被撬),本次营地不能回血(选了修理就不能休息)。relic_swap=营地免费换遗物(丢掉最近一件抽新,不扣金不回血)。商店按件部分修理同样只去掉破损、留下凹痕(可被撬)。"
+ },
+ "xp": {
+  "_doc": "升级加 hp/power 以及技巧/操控/智力(大局成长;装备 stats、遗物 stats/条件钩子也会加这三维。宝石孔效果仍待定)。gains[i]=升到 i+1 级时获得。",
+  "min_ratio": 0.5,
+  "levels": [
+   0,
+   20,
+   50,
+   100,
+   170,
+   260,
+   380
+  ],
+  "cap": 7,
+  "gains": [
+   {},
+   {
+    "hp": 3,
+    "skill": 1
+   },
+   {
+    "hp": 3,
+    "power": 1
+   },
+   {
+    "hp": 3,
+    "control": 1
+   },
+   {
+    "hp": 4,
+    "power": 1,
+    "intellect": 1
+   },
+   {
+    "hp": 3,
+    "skill": 1
+   },
+   {
+    "hp": 4,
+    "power": 1,
+    "control": 1
+   }
+  ]
+ },
+ "egg": {
+  "on_slam": "drop"
+ },
+ "ai_egg_bias": 3,
+ "map": {
+  "rows": 6,
+  "cols": 4,
+  "paths": 4,
+  "first": "battle",
+  "last": "camp",
+  "no_elite_before": 2,
+  "weights": {
+   "battle": 40,
+   "event": 18,
+   "elite": 14,
+   "shop": 12,
+   "chest": 12,
+   "camp": 4
+  },
+  "guarantee": {
+   "shop": 2
+  }
+ },
+ "gold": {
+  "battle": [
+   10,
+   16
+  ],
+  "elite": [
+   22,
+   30
+  ],
+  "boss": [
+   40,
+   50
+  ],
+  "chest": [
+   20,
+   35
+  ],
+  "start": 30
+ },
+ "shop": {
+  "equip": 2,
+  "relic": 2,
+  "match_mult": 0.8,
+  "scroll": 1,
+  "price": {
+   "equip": 30,
+   "relic": 45,
+   "heal": 20,
+   "scroll": 40,
+   "repair_each": 8,
+   "gem": 15
+  },
+  "heal_ratio": 0.5,
+  "scrolls": [
+   "wind",
+   "freeze",
+   "flame",
+   "throw",
+   "splash"
+  ],
+  "gem": 1
+ },
+ "chest_relic_chance": 0.45,
+ "battle_relic_chance": 0,
+ "_doc_battle_relic": "普通战胜后掉遗物概率；默认 0（普通战不掉）。遗物只来自宝箱/抉择可能、精英与 Boss 必得。",
+ "elite_relic2_chance": 0,
+ "_doc_elite_relic2": "精英必掉1件遗物；第二件按 elite_relic2_chance 概率再掉（默认0，不再双掉）。普通战 battle_relic_chance 默认 0。Boss 另在 finish 必给1件，三选一仍可再选遗物。",
+ "floors": [
+  {
+   "themes": [
+    "outskirts"
+   ],
+   "gold_mult": 0.7,
+   "map": {
+    "weights": {
+     "battle": 42,
+     "event": 22,
+     "elite": 10,
+     "shop": 20,
+     "chest": 8,
+     "camp": 3
+    },
+    "guarantee": {
+     "shop": 1,
+     "event": 1
+    },
+    "min_shop": 2,
+    "shop_per_path": true,
+    "min_chest": 1,
+    "chest_per_path": true,
+    "min_event": 1,
+    "event_per_path": true
+   }
+  },
+  {
+   "themes": [
+    "ruins",
+    "wetland"
+   ],
+   "gold_mult": 1.0,
+   "map": {
+    "min_shop": 1,
+    "shop_per_path": true,
+    "min_chest": 1,
+    "chest_per_path": true,
+    "min_event": 1,
+    "event_per_path": true
+   }
+  },
+  {
+   "themes": [
+    "battlefield",
+    "tundra"
+   ],
+   "gold_mult": 1.3,
+   "map": {
+    "min_shop": 1,
+    "shop_per_path": true,
+    "min_chest": 1,
+    "chest_per_path": true,
+    "min_event": 1,
+    "event_per_path": true
+   }
+  }
+ ],
+ "floor_heal_ratio": 0.5,
+ "_doc_floor_heal": "进入下一层时全队回复 max_hp×比例(难度表 floor_heal_ratio 可覆盖)",
+ "skill_cap": 6,
+ "_doc_skill": "skill_cap:主动技能上限(装备附带技不占);升级时从 learnsets 全池自选1个(非二选一)",
+ "ai_exposed_bias": 2,
+ "gems": {
+  "_doc": "宝石(迭代6 只做孔位脚手架:效果全部待定,只占孔)。",
+  "rough": {
+   "name": "粗宝石",
+   "desc": "效果待定(只占孔位)"
+  },
+  "cinder": {
+   "name": "烬石",
+   "event": true,
+   "desc": "赌石骰镶上后只热一场:近战在目标脚下留1回合火焰地板,自己挨着草或木头会自燃。孔被占住。"
+  }
+ },
+ "_doc_pace": "开局节奏见 data/pace.json:第1层郊外=朴素开局(1-2招、破衣、轻松处决);原废墟/湿地为第2层,原古战场/冰原为第3层。",
+ "socket": {
+  "_doc": "镶嵌=升级:insert 金币/次;装备破损时镶嵌顺带修好(含凹痕),只多收 repair_add(比商店修理 repair_each 便宜)。remove 取下宝石回背包的价格。",
+  "insert": 5,
+  "repair_add": 2,
+  "remove": 0
+ },
+ "debug": {
+  "_doc": "试玩钩子。relic_sandbox_kit=开局一键带入的双刃遗物。relic_sandbox_hint=开局页与沙盒地图上的一句代价提示。",
+  "relic_sandbox_kit": [
+   "anvil",
+   "blood_pact",
+   "volt_core",
+   "greedy_purse",
+   "mend_ring"
+  ],
+  "relic_sandbox_hint": "遗物沙盒带双刃套：满血承伤+1、残血治疗减半、敌我打导电都+2；贪金袋金币与店价×1.5，勤修戒多修1件但休息回血减半。"
+ }
+}

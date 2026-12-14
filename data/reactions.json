@@ -1,0 +1,441 @@
+{
+ "_doc": "元素反应表。target=unit|tile;all/none=标签条件(单位标签=种族tags+状态,地块标签=地块tags+状态)。effects: mult 伤害倍率, add/remove 状态, expose 进入破绽, text 提示。按顺序全部匹配叠加。新增互动=加一行。 target=caster: 施法者自身标签对其元素输出的倍率。 tile 规则 effects.into: 地块变成该类型。impact=单位撞墙/冲刺撞墙。 effects.temp: 体温增减;temp_reset: 高体温归零;mass: 体重增减(史莱姆缩小)。 pierce: 本次伤害无视护甲。 heal: 本次伤害改为回复(沼泽蟾王湿身吸雷)。 火:木/油装备(flammable_gear)且未湿身时着火→破绽(湿身能防)。 雷击:命中湿身单位触发一次触电/破绽后湿身消失;沿途湿地块被电干(水洼→空地,泥仍是泥但失去额外的湿状态)。 导电:身上有金属(铁/铜)→雷 ×1.5、触电、破绽;雷的落点(瞄准部位或躯干)被金属甲覆盖=conductive_part(由规则按部位算出)→无视魔防,瞄准时该部位电麻(束缚)。绝缘(橡胶)对雷减半,湿身或金属甲引雷时失效。 两栖(蟾类)湿身时被火烤干黏液→破绽(湿地 Boss 的破绽入口)。",
+ "elements": {
+  "lightning": {
+   "name": "雷",
+   "conduct": "wet"
+  },
+  "fire": {
+   "name": "火",
+   "spread": "flammable"
+  },
+  "water": {
+   "name": "水"
+  },
+  "impact": {
+   "name": "撞击"
+  },
+  "ice": {
+   "name": "冰"
+  }
+ },
+ "rules": [
+  {
+   "event": "lightning",
+   "target": "unit",
+   "all": [
+    "absorb_lightning",
+    "wet"
+   ],
+   "effects": {
+    "heal": true,
+    "text": "吸收雷电!"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "tile",
+   "all": [
+    "mud"
+   ],
+   "effects": {
+    "into": "dirt",
+    "text": "烤干"
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "unit",
+   "all": [
+    "wet"
+   ],
+   "effects": {
+    "mult": 2,
+    "add": [
+     "shocked"
+    ],
+    "expose": true,
+    "text": "触电!(水被电离)",
+    "remove": [
+     "wet"
+    ]
+   },
+   "none": [
+    "absorb_lightning"
+   ]
+  },
+  {
+   "event": "lightning",
+   "target": "unit",
+   "all": [
+    "resist_lightning"
+   ],
+   "effects": {
+    "mult": 0.25,
+    "text": "抗电"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "wet"
+   ],
+   "effects": {
+    "mult": 0.5,
+    "remove": [
+     "wet"
+    ],
+    "text": "蒸发"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "amphibious",
+    "wet"
+   ],
+   "effects": {
+    "expose": true,
+    "text": "黏液烤干!"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "none": [
+    "wet",
+    "resist_fire"
+   ],
+   "effects": {
+    "temp": 1
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "weak_fire"
+   ],
+   "effects": {
+    "mult": 2,
+    "text": "怕火!",
+    "temp": 1
+   }
+  },
+  {
+   "event": "water",
+   "target": "unit",
+   "effects": {
+    "add": [
+     "wet"
+    ],
+    "remove": [
+     "burning"
+    ],
+    "temp_reset": true
+   }
+  },
+  {
+   "event": "fire",
+   "target": "tile",
+   "all": [
+    "flammable"
+   ],
+   "none": [
+    "wet",
+    "fire"
+   ],
+   "effects": {
+    "add": [
+     "fire"
+    ]
+   }
+  },
+  {
+   "event": "water",
+   "target": "tile",
+   "none": [
+    "wall"
+   ],
+   "effects": {
+    "add": [
+     "wet"
+    ],
+    "remove": [
+     "fire"
+    ]
+   }
+  },
+  {
+   "event": "fire",
+   "target": "caster",
+   "all": [
+    "wet"
+   ],
+   "effects": {
+    "mult": 0.5,
+    "text": "湿身火弱"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "tile",
+   "all": [
+    "wet"
+   ],
+   "none": [
+    "mud"
+   ],
+   "effects": {
+    "remove": [
+     "wet"
+    ]
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "tile",
+   "all": [
+    "breakable"
+   ],
+   "effects": {
+    "into": "dirt",
+    "text": "墙碎",
+    "add": [
+     "rubble"
+    ]
+   }
+  },
+  {
+   "event": "impact",
+   "target": "tile",
+   "all": [
+    "breakable"
+   ],
+   "effects": {
+    "into": "dirt",
+    "text": "墙碎",
+    "add": [
+     "rubble"
+    ]
+   }
+  },
+  {
+   "event": "water",
+   "target": "tile",
+   "all": [
+    "dirt"
+   ],
+   "effects": {
+    "into": "mud",
+    "text": "成泥"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "resist_fire"
+   ],
+   "effects": {
+    "mult": 0.25,
+    "text": "抗火"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "flammable_gear"
+   ],
+   "none": [
+    "wet"
+   ],
+   "effects": {
+    "mult": 1.5,
+    "temp": 1,
+    "text": "木/油装备着火!",
+    "expose": true
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "gel"
+   ],
+   "effects": {
+    "mass": -10,
+    "text": "缩小"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "unit",
+   "all": [
+    "frozen"
+   ],
+   "effects": {
+    "remove": [
+     "frozen"
+    ],
+    "text": "解冻"
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "unit",
+   "all": [
+    "conductive"
+   ],
+   "effects": {
+    "mult": 1.5,
+    "add": [
+     "shocked"
+    ],
+    "expose": true,
+    "text": "导电触电!"
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "unit",
+   "all": [
+    "conductive_part"
+   ],
+   "effects": {
+    "pierce": true,
+    "text": "金属甲引雷(无视魔防)"
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "unit",
+   "all": [
+    "insulated"
+   ],
+   "none": [
+    "wet",
+    "conductive_part"
+   ],
+   "effects": {
+    "mult": 0.5,
+    "text": "橡胶绝缘!"
+   }
+  },
+  {
+   "event": "water",
+   "target": "unit",
+   "all": [
+    "cold_blood"
+   ],
+   "effects": {
+    "add": [
+     "chilled"
+    ],
+    "text": "鳞冷"
+   }
+  },
+  {
+   "event": "ice",
+   "target": "unit",
+   "all": [
+    "wet"
+   ],
+   "effects": {
+    "add": [
+     "frozen"
+    ],
+    "remove": [
+     "wet"
+    ],
+    "text": "冻结"
+   }
+  },
+  {
+   "event": "ice",
+   "target": "unit",
+   "none": [
+    "wet"
+   ],
+   "effects": {
+    "temp": -1
+   }
+  },
+  {
+   "event": "ice",
+   "target": "tile",
+   "all": [
+    "wet"
+   ],
+   "none": [
+    "solid"
+   ],
+   "effects": {
+    "into": "ice",
+    "text": "结冰"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "tile",
+   "all": [
+    "ice"
+   ],
+   "effects": {
+    "into": "puddle",
+    "text": "融化"
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "tile",
+   "all": [
+    "wet"
+   ],
+   "none": [
+    "mud"
+   ],
+   "effects": {
+    "remove": [
+     "wet"
+    ]
+   }
+  },
+  {
+   "event": "lightning",
+   "target": "tile",
+   "all": [
+    "puddle"
+   ],
+   "effects": {
+    "into": "floor",
+    "text": "蒸发"
+   }
+  },
+  {
+   "event": "fire",
+   "target": "tile",
+   "all": [
+    "snow"
+   ],
+   "effects": {
+    "into": "puddle",
+    "text": "融雪"
+   }
+  },
+  {
+   "event": "water",
+   "target": "tile",
+   "all": [
+    "snow"
+   ],
+   "effects": {
+    "into": "ice",
+    "text": "结冰"
+   }
+  }
+ ]
+}

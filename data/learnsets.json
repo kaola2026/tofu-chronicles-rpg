@@ -1,0 +1,3 @@
+{
+ "_doc": "st1 起玩家英雄/队友不再走全池自选,改 skill_trees.json。本表留空;敌人技能仍写在 units.json,不读这里。"
+}

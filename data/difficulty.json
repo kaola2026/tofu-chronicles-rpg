@@ -1,0 +1,40 @@
+{
+ "_doc": "难度(规则/参数差异,不再用小数值伤害倍率)。enemy_hp_mult 敌方HP倍率;enemy_power_add 敌方威力加值(只加在有伤害的技能上);elite_weight_mult 节点图精英权重倍率;no_elite_before 前几行不出精英(覆盖 run.map);ai_smart 敌人集火残血/治疗者/法师并优先束缚;levelup_heal 升级时同时回复增加的HP;cap_loss_* 重伤是否扣上限;death 倒下处理 revive/wound/permadeath;revive_ratio 复活HP比例。",
+ "normal": {
+  "enemy_hp_mult": 1.0,
+  "enemy_power_add": 0,
+  "cap_loss_player": true,
+  "cap_loss_enemy": true,
+  "death": "wound",
+  "revive_ratio": 0.5,
+  "elite_weight_mult": 1.0,
+  "no_elite_before": 2,
+  "ai_smart": false,
+  "levelup_heal": true
+ },
+ "easy": {
+  "enemy_hp_mult": 0.8,
+  "enemy_power_add": -1,
+  "cap_loss_player": false,
+  "cap_loss_enemy": true,
+  "death": "revive",
+  "revive_ratio": 0.5,
+  "elite_weight_mult": 0.7,
+  "no_elite_before": 2,
+  "ai_smart": false,
+  "levelup_heal": true
+ },
+ "hard": {
+  "enemy_hp_mult": 1.2,
+  "enemy_power_add": 0,
+  "cap_loss_player": true,
+  "cap_loss_enemy": true,
+  "death": "permadeath",
+  "revive_ratio": 0,
+  "elite_weight_mult": 1.8,
+  "no_elite_before": 1,
+  "ai_smart": true,
+  "levelup_heal": false,
+  "floor_heal_ratio": 0.25
+ }
+}

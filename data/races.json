@@ -1,0 +1,407 @@
+{
+ "_doc": "种族。mass=体重(加装备重量=总重,决定移动格数 config.weight_move 与被击退难度)。move_mod=移动修正。focus=专注上限。tags 参与反应与规则(ethereal 免击退,conductive 导电,gel 遇火缩小,cold_blood 湿则鳞冷)。immune: 免疫的伤害来源(phys=物理:打击/投掷/碰撞)。partless: 无部位(不重伤/不残疾,不弹部位菜单)。part_mult: 部位伤害倍率修正(矮人头部难打)。armor_mult/exposed_armor_mult: 护甲倍率/破绽时护甲倍率(覆盖 config)。split: 低于 below 比例 HP 时分裂一次成 count 个 into 模板。regen: 站在地块上回复。 evade: 闪避(确定性:物理伤害减去该值,可减到0;腿被束缚/定身/冻结时为0)。no_parts: 没有的部位(不能被瞄准/束缚)。bind_need: 部位需要被束缚几次才生效(多臂)。bind_break: 同时被束缚的部位数达到该值时架势崩溃(进入破绽)。regen_any: 每回合回复(任何地块);regen_block: 有这些状态时不回复。reflect_magic(标签): 头部未被束缚时把魔法远程反射回施法者。",
+ "human": {
+  "name": "人类",
+  "mass": 60,
+  "move_mod": 0,
+  "hp": 20,
+  "power": 0,
+  "focus": 3,
+  "tags": []
+ },
+ "giant": {
+  "name": "巨人",
+  "mass": 160,
+  "move_mod": 1,
+  "hp": 24,
+  "power": 1,
+  "focus": 2,
+  "tags": [
+   "heavy"
+  ]
+ },
+ "treant": {
+  "name": "树精灵",
+  "mass": 45,
+  "move_mod": 0,
+  "hp": 18,
+  "power": 0,
+  "focus": 3,
+  "tags": [
+   "resist_lightning",
+   "weak_fire",
+   "plant"
+  ],
+  "regen": {
+   "grass": 2
+  }
+ },
+ "slime": {
+  "name": "史莱姆",
+  "mass": 40,
+  "move_mod": 0,
+  "hp": 16,
+  "power": 0,
+  "focus": 1,
+  "tags": [
+   "gel",
+   "conductive"
+  ],
+  "partless": true,
+  "split": {
+   "below": 0.5,
+   "into": "slime_small",
+   "count": 2
+  }
+ },
+ "slime_small": {
+  "name": "小史莱姆",
+  "mass": 20,
+  "move_mod": 0,
+  "hp": 8,
+  "power": -1,
+  "focus": 1,
+  "tags": [
+   "gel",
+   "conductive"
+  ],
+  "partless": true
+ },
+ "dwarf": {
+  "name": "矮人",
+  "mass": 70,
+  "move_mod": 0,
+  "hp": 22,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "short"
+  ],
+  "part_mult": {
+   "head": 0.6
+  },
+  "armor_mult": 1.25,
+  "exposed_armor_mult": 0.8
+ },
+ "dragonkin": {
+  "name": "龙人",
+  "mass": 80,
+  "move_mod": 0,
+  "hp": 24,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "resist_fire",
+   "cold_blood"
+  ]
+ },
+ "ghost": {
+  "name": "幽灵",
+  "mass": 0,
+  "move_mod": 0,
+  "hp": 12,
+  "power": 0,
+  "focus": 3,
+  "tags": [
+   "ethereal"
+  ],
+  "immune": [
+   "phys",
+   "ice",
+   "water"
+  ],
+  "partless": true
+ },
+ "golem": {
+  "name": "石像魔像",
+  "mass": 300,
+  "move_mod": 0,
+  "hp": 26,
+  "power": 1,
+  "focus": 2,
+  "tags": [
+   "heavy",
+   "stone"
+  ]
+ },
+ "golem_juv": {
+  "name": "小魔像",
+  "mass": 120,
+  "move_mod": 0,
+  "hp": 18,
+  "power": 0,
+  "focus": 2,
+  "tags": [
+   "heavy",
+   "stone"
+  ]
+ },
+ "bogking": {
+  "name": "沼泽蟾王",
+  "mass": 140,
+  "move_mod": 0,
+  "hp": 34,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "absorb_lightning",
+   "amphibious"
+  ],
+  "regen": {
+   "mud": 2,
+   "puddle": 2
+  }
+ },
+ "bogking_juv": {
+  "name": "小蟾",
+  "mass": 50,
+  "move_mod": 0,
+  "hp": 14,
+  "power": 0,
+  "focus": 3,
+  "tags": [
+   "absorb_lightning",
+   "amphibious"
+  ]
+ },
+ "beastkin": {
+  "name": "兽人",
+  "mass": 55,
+  "move_mod": 1,
+  "hp": 20,
+  "power": 0,
+  "focus": 2,
+  "tags": [],
+  "evade": 1
+ },
+ "dullahan": {
+  "name": "无头骑士",
+  "mass": 90,
+  "move_mod": 0,
+  "hp": 18,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "headless"
+  ],
+  "no_parts": [
+   "head"
+  ]
+ },
+ "mantid": {
+  "name": "螳螂人",
+  "mass": 50,
+  "move_mod": 1,
+  "hp": 18,
+  "power": 0,
+  "focus": 2,
+  "tags": [
+   "four_arms"
+  ],
+  "evade": 2,
+  "bind_need": {
+   "arm": 2
+  }
+ },
+ "wolf": {
+  "name": "霜狼",
+  "mass": 45,
+  "move_mod": 1,
+  "hp": 14,
+  "power": 0,
+  "focus": 2,
+  "tags": [
+   "beast",
+   "resist_ice"
+  ],
+  "evade": 2
+ },
+ "general": {
+  "name": "无头将军",
+  "mass": 200,
+  "move_mod": 0,
+  "hp": 34,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "headless",
+   "heavy"
+  ],
+  "no_parts": [
+   "head"
+  ],
+  "bind_break": 2
+ },
+ "mantis_queen": {
+  "name": "螳螂女王",
+  "mass": 80,
+  "move_mod": 1,
+  "hp": 30,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "four_arms"
+  ],
+  "evade": 3,
+  "bind_need": {
+   "arm": 2
+  }
+ },
+ "troll": {
+  "name": "霜巨魔",
+  "mass": 170,
+  "move_mod": 0,
+  "hp": 30,
+  "power": 1,
+  "focus": 2,
+  "tags": [
+   "heavy",
+   "resist_ice"
+  ],
+  "regen_any": 3,
+  "regen_block": [
+   "burning"
+  ]
+ },
+ "witch": {
+  "name": "冰镜女巫",
+  "mass": 55,
+  "move_mod": 0,
+  "hp": 26,
+  "power": 0,
+  "focus": 4,
+  "tags": [
+   "reflect_magic",
+   "resist_ice"
+  ]
+ },
+ "general_juv": {
+  "name": "小将军",
+  "mass": 90,
+  "move_mod": 0,
+  "hp": 16,
+  "power": 0,
+  "focus": 3,
+  "tags": [
+   "headless"
+  ],
+  "no_parts": [
+   "head"
+  ]
+ },
+ "mantis_juv": {
+  "name": "小螳螂",
+  "mass": 30,
+  "move_mod": 1,
+  "hp": 12,
+  "power": 0,
+  "focus": 2,
+  "tags": [
+   "four_arms"
+  ],
+  "evade": 2,
+  "bind_need": {
+   "arm": 2
+  }
+ },
+ "troll_juv": {
+  "name": "小巨魔",
+  "mass": 90,
+  "move_mod": 0,
+  "hp": 18,
+  "power": 0,
+  "focus": 2,
+  "tags": [
+   "resist_ice"
+  ],
+  "regen_any": 2,
+  "regen_block": [
+   "burning"
+  ]
+ },
+ "witch_juv": {
+  "name": "小冰镜",
+  "mass": 30,
+  "move_mod": 0,
+  "hp": 12,
+  "power": 0,
+  "focus": 4,
+  "tags": [
+   "reflect_magic"
+  ]
+ },
+ "salamander": {
+  "name": "火蜥",
+  "mass": 70,
+  "move_mod": 0,
+  "hp": 20,
+  "power": 1,
+  "focus": 3,
+  "tags": [
+   "resist_fire",
+   "fire_heal"
+  ],
+  "regen_tile": [
+   "fire"
+  ],
+  "regen_any": 0
+ },
+ "mossback": {
+  "name": "苔背",
+  "mass": 90,
+  "move_mod": -1,
+  "hp": 24,
+  "power": 1,
+  "focus": 2,
+  "tags": [
+   "wet",
+   "amphibious"
+  ],
+  "regen_tile": [
+   "wet",
+   "mud",
+   "puddle"
+  ],
+  "regen_any": 0
+ },
+ "crystal": {
+  "name": "晶傀",
+  "mass": 120,
+  "move_mod": -1,
+  "hp": 18,
+  "power": 1,
+  "focus": 2,
+  "tags": [
+   "stone"
+  ],
+  "armor_mult": 0.5,
+  "mdef_bonus": 4
+ },
+ "harpy": {
+  "name": "狂鸦",
+  "mass": 40,
+  "move_mod": 1,
+  "hp": 16,
+  "power": 1,
+  "focus": 2,
+  "tags": [
+   "beast"
+  ],
+  "evade": 3
+ },
+ "wisp": {
+  "name": "霜灵",
+  "mass": 0,
+  "move_mod": 0,
+  "hp": 14,
+  "power": 1,
+  "focus": 4,
+  "tags": [
+   "ethereal",
+   "resist_ice"
+  ],
+  "immune": [
+   "phys"
+  ]
+ }
+}

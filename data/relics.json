@@ -1,0 +1,1301 @@
+{
+ "_doc": "遗物。禁止纯平坦加攻:每个遗物要么改规则,要么是双刃剑(自身代价,或 foe_hooks:同一效果也给敌方)。hooks=持有方规则修正;foe_hooks=同场敌方也获得;tags用于组队掉落偏置。stats=大局三维(技巧/操控/智力,建场写入 bonus);条件钩子如 skill_if_exposed=自己破绽时技巧+N。宝石孔效果仍待定。",
+ "anvil": {
+  "name": "满血铁砧",
+  "desc": "满血时我方威力+2；满血时受到的伤害+1",
+  "cost": "满血承伤+1",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "power_if_full_hp": 2,
+   "taken_if_full": 1
+  }
+ },
+ "feather": {
+  "name": "猎杀羽",
+  "desc": "击杀后击杀者回复2点专注;但我方单次受伤≥3时多掉1点专注",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "focus_on_kill": 2,
+   "focus_loss_extra": 1
+  }
+ },
+ "kettle": {
+  "name": "野营锅",
+  "desc": "每场战后全队回复4HP;但每场开战时我方全员湿身(怕雷/冰,不怕火)",
+  "after_battle_heal": 4,
+  "tags": [
+   "heal"
+  ],
+  "hooks": {
+   "start_team_status": [
+    "wet"
+   ]
+  }
+ },
+ "cushion": {
+  "name": "软垫护符",
+  "desc": "全场(敌我)受到的碰撞伤害减半",
+  "hooks": {
+   "collide_mult": 0.5
+  },
+  "tags": [
+   "physical"
+  ],
+  "foe_hooks": {
+   "collide_mult": 0.5
+  }
+ },
+ "chain": {
+  "name": "连锁避雷针",
+  "desc": "雷击额外连锁1个2格内的目标;敌方的雷同样连锁",
+  "hooks": {
+   "chain_lightning": 1
+  },
+  "tags": [
+   "lightning"
+  ],
+  "foe_hooks": {
+   "chain_lightning": 1
+  }
+ },
+ "ram": {
+  "name": "攻城锤",
+  "desc": "全场(敌我)造成的击退+1格",
+  "hooks": {
+   "knock_bonus": 1
+  },
+  "tags": [
+   "physical"
+  ],
+  "foe_hooks": {
+   "knock_bonus": 1
+  }
+ },
+ "flint": {
+  "name": "燧石",
+  "desc": "我方把敌人撞墙/撞人时点燃对方",
+  "hooks": {
+   "collide_ignite": true
+  },
+  "tags": [
+   "fire",
+   "physical"
+  ]
+ },
+ "frost": {
+  "name": "霜之心",
+  "desc": "我方造成的水立刻结冰:湿身即冻结",
+  "hooks": {
+   "water_freezes": true
+  },
+  "tags": [
+   "ice",
+   "water"
+  ]
+ },
+ "nest": {
+  "name": "巢之护符",
+  "desc": "持蛋者不会进入破绽",
+  "hooks": {
+   "egg_no_expose": true
+  },
+  "tags": [
+   "egg"
+  ]
+ },
+ "soft_sling": {
+  "name": "软蛋兜",
+  "desc": "我方击杀回复1点专注；持蛋时移动-1",
+  "cost": "持蛋移动-1",
+  "tags": [
+   "egg"
+  ],
+  "hooks": {
+   "focus_on_kill": 1,
+   "egg_slow": 1
+  }
+ },
+ "mudboots": {
+  "name": "泥沼靴",
+  "desc": "我方无视泥地额外移动消耗",
+  "hooks": {
+   "ignore_cost": [
+    "mud"
+   ]
+  },
+  "tags": [
+   "water"
+  ]
+ },
+ "raincloud": {
+  "name": "雨云瓶",
+  "desc": "每场战斗开始时全场单位(敌我)都是湿的",
+  "hooks": {
+   "start_status": [
+    "wet"
+   ]
+  },
+  "tags": [
+   "water"
+  ]
+ },
+ "noose": {
+  "name": "绞索",
+  "desc": "造成的部位失能多持续1回合(敌方让我方失能也是)",
+  "hooks": {
+   "bind_rounds": 1
+  },
+  "tags": [
+   "bind"
+  ],
+  "foe_hooks": {
+   "bind_rounds": 1
+  }
+ },
+ "breaker": {
+  "name": "破势之锤",
+  "desc": "我方打得敌人部位失能时同时使其进入破绽",
+  "hooks": {
+   "bind_expose": true
+  },
+  "tags": [
+   "bind"
+  ]
+ },
+ "leaf": {
+  "name": "生命之叶",
+  "desc": "我方治疗量+2,被治疗者脚下的空地/土长出草(草易燃)",
+  "hooks": {
+   "heal_bonus": 2,
+   "heal_sprout": true
+  },
+  "tags": [
+   "heal"
+  ]
+ },
+ "fang": {
+  "name": "吸血牙",
+  "desc": "近战命中时回复1HP(敌方近战也吸血)",
+  "hooks": {
+   "melee_lifesteal": 1
+  },
+  "tags": [
+   "physical"
+  ],
+  "foe_hooks": {
+   "melee_lifesteal": 1
+  }
+ },
+ "drum": {
+  "name": "战鼓",
+  "desc": "助跑每格威力+1(敌方助跑也是)",
+  "hooks": {
+   "run_bonus": 1
+  },
+  "tags": [
+   "physical"
+  ],
+  "foe_hooks": {
+   "run_bonus": 1
+  }
+ },
+ "bandage": {
+  "name": "绷带卷",
+  "desc": "每场战后全队恢复1点重伤扣掉的上限",
+  "after_battle_mend": 1,
+  "tags": [
+   "heal"
+  ]
+ },
+ "ember_heart": {
+  "name": "余烬之心",
+  "desc": "全场(敌我):燃烧中的木/皮装备不再立刻烧毁,改为每回合结束闷烧→破绽,并点燃相邻的木/皮装备单位与易燃地块;我方的木/皮装备一样会被引燃",
+  "tags": [
+   "fire"
+  ],
+  "hooks": {
+   "ember_spread": true
+  },
+  "foe_hooks": {
+   "ember_spread": true
+  }
+ },
+ "storm_glass": {
+  "name": "风暴玻璃",
+  "desc": "自身湿身时雷击威力+2",
+  "tags": [
+   "lightning",
+   "water"
+  ],
+  "hooks": {
+   "power_if_wet_lightning": 2
+  }
+ },
+ "ice_lens": {
+  "name": "冰晶透镜",
+  "desc": "造成的冻结多持续1回合(敌方冻结我方也是)",
+  "tags": [
+   "ice"
+  ],
+  "hooks": {
+   "freeze_rounds": 1
+  },
+  "foe_hooks": {
+   "freeze_rounds": 1
+  }
+ },
+ "blood_pact": {
+  "name": "血契",
+  "desc": "自身HP低于一半时近战威力+2；此时受到的治疗减半",
+  "cost": "残血减疗",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "power_if_hurt_melee": 2,
+   "hurt_heal_mult": 0.5
+  }
+ },
+ "open_wound": {
+  "name": "裂伤符",
+  "desc": "造成的破绽多持续1回合(敌方让我方破绽也是)",
+  "tags": [
+   "physical",
+   "bind"
+  ],
+  "hooks": {
+   "expose_rounds": 1
+  },
+  "foe_hooks": {
+   "expose_rounds": 1
+  }
+ },
+ "snow_shoes": {
+  "name": "雪靴",
+  "desc": "无视雪地额外移动消耗",
+  "tags": [
+   "ice"
+  ],
+  "hooks": {
+   "ignore_cost": [
+    "snow"
+   ]
+  }
+ },
+ "first_blood": {
+  "name": "先制刃",
+  "desc": "每场首次造成伤害时威力+3(敌方的第一击也是):先手之争",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "first_hit_power": 3
+  },
+  "foe_hooks": {
+   "first_hit_power": 3
+  }
+ },
+ "dry_fuse": {
+  "name": "干引信",
+  "desc": "全场(敌我)的火不怕水:湿身不再减半火伤、挡不住木/油装备着火,湿身施法也不减火",
+  "tags": [
+   "fire"
+  ],
+  "hooks": {
+   "fire_ignores_wet": true
+  },
+  "foe_hooks": {
+   "fire_ignores_wet": true
+  }
+ },
+ "spark_seed": {
+  "name": "雷种",
+  "desc": "战斗开始时所有敌人触电",
+  "tags": [
+   "lightning"
+  ],
+  "hooks": {
+   "start_enemy_status": [
+    "shocked"
+   ]
+  }
+ },
+ "thorn_mail": {
+  "name": "荆棘甲",
+  "desc": "我方单位在碰撞中受撞时,发动击退者受2点反伤;但我方被击退时多退1格",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "collide_reflect": 2,
+   "knocked_extra": 1
+  }
+ },
+ "bog_crown": {
+  "name": "沼冠",
+  "desc": "站在泥/水洼上每回合回复2HP",
+  "tags": [
+   "water"
+  ],
+  "hooks": {
+   "tile_regen": {
+    "mud": 2,
+    "puddle": 2
+   }
+  }
+ },
+ "ash_ring": {
+  "name": "灰烬戒",
+  "desc": "燃烧中的敌人死亡时爆裂:相邻4格点火,格上所有单位(含我方)受2点火伤",
+  "tags": [
+   "fire"
+  ],
+  "hooks": {
+   "kill_burn_splash": 2
+  }
+ },
+ "silent_bell": {
+  "name": "哑铃",
+  "desc": "我方造成部位失能时无视目标的防失能护具",
+  "tags": [
+   "bind"
+  ],
+  "hooks": {
+   "bind_ignore_guard": true
+  }
+ },
+ "mirror_dew": {
+  "name": "镜露",
+  "desc": "我方满血时受到的元素伤害-1;不满血时元素伤害+1",
+  "tags": [
+   "heal",
+   "hybrid"
+  ],
+  "hooks": {
+   "elem_resist_if_full": 1
+  }
+ },
+ "last_ward": {
+  "name": "临终守护",
+  "desc": "每场战斗首次将受致命伤时保留1HP",
+  "tags": [
+   "heal",
+   "guard"
+  ],
+  "hooks": {
+   "once_survive": true
+  }
+ },
+ "cinder_path": {
+  "name": "烬途",
+  "desc": "我方走过的草地点燃",
+  "tags": [
+   "fire"
+  ],
+  "hooks": {
+   "trail_fire": true
+  }
+ },
+ "pulse_drum": {
+  "name": "脉鼓",
+  "desc": "我方近战助跑≥2格命中:目标进入破绽;但冲锋者自己也进入破绽(收不住脚)",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "run_expose": 2
+  }
+ },
+ "volt_core": {
+  "name": "伏特核",
+  "desc": "击中导电装备的目标时威力+2；敌方打导电目标同样+2",
+  "cost": "敌对导电+2",
+  "tags": [
+   "lightning"
+  ],
+  "hooks": {
+   "power_vs_conductive": 2
+  },
+  "foe_hooks": {
+   "power_vs_conductive": 2
+  }
+ },
+ "steam_boiler": {
+  "name": "蒸汽锅炉",
+  "desc": "火打中湿身目标:蒸汽爆,中心与四邻所有单位(含我方)致盲1回合(无法瞄准部位、攻击威力减半)",
+  "tags": [
+   "fire",
+   "water"
+  ],
+  "hooks": {
+   "steam_burst": true
+  }
+ },
+ "abyss_mark": {
+  "name": "深渊印记",
+  "desc": "我方物理攻击湿身目标:皮/布甲湿透失效(不计物防);但我方湿身时移动-1",
+  "tags": [
+   "water"
+  ],
+  "hooks": {
+   "soak_armor": true,
+   "wet_slow": 1
+  }
+ },
+ "frost_brittle": {
+  "name": "霜脆",
+  "desc": "我方物理攻击冻结目标:其覆盖受击部位的金属甲必定碎裂(该部位裸露);但我方冰技伤害减半",
+  "tags": [
+   "ice"
+  ],
+  "hooks": {
+   "frost_brittle": true
+  }
+ },
+ "wind_banner": {
+  "name": "逆风旗",
+  "desc": "我方风技把目标格的火与水沿风向吹出1格(湿/火地面会移动);但风向锁定为施法者面朝方向(只能朝正前方施放)",
+  "tags": [
+   "wind"
+  ],
+  "hooks": {
+   "wind_carry": true,
+   "wind_lock": true
+  }
+ },
+ "earth_pact": {
+  "name": "大地契约",
+  "desc": "全场(敌我)站在碎石上的单位闪避为0(土墙被打碎留下碎石);但我方无法再立土墙",
+  "tags": [
+   "earth",
+   "physical"
+  ],
+  "hooks": {
+   "rubble_no_evade": true,
+   "no_walls": true
+  },
+  "foe_hooks": {
+   "rubble_no_evade": true
+  }
+ },
+ "caliper": {
+  "name": "破绽卡尺",
+  "desc": "技巧+1;自己处于破绽时再+1(瞄准更稳,但你也露着)",
+  "tags": [
+   "physical"
+  ],
+  "stats": {
+   "skill": 1
+  },
+  "hooks": {
+   "skill_if_exposed": 1
+  }
+ },
+ "greedy_purse": {
+  "name": "贪金袋",
+  "desc": "战斗与宝箱金币×1.5；商店标价×1.5(多拿也多花)",
+  "cost": "店价×1.5",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "gold_gain_mult": 1.5,
+   "shop_price_mult": 1.5
+  }
+ },
+ "mend_ring": {
+  "name": "勤修戒",
+  "desc": "营地手工修理多修1件；营地休息回血×0.5",
+  "cost": "休息回血减半",
+  "tags": [
+   "heal"
+  ],
+  "hooks": {
+   "repair_bonus": 1,
+   "camp_heal_mult": 0.5
+  }
+ },
+ "tide_boots": {
+  "name": "潮行靴",
+  "desc": "水洼、泥和湿地进入消耗-1(最低0,水洼可以白走);但干燥时一发冰就冻结,雷击即使不湿也会触电并破绽",
+  "cost": "一击即冻、雷必触电",
+  "tags": [
+   "water",
+   "ice"
+  ],
+  "hooks": {
+   "wet_discount": 1,
+   "easy_freeze": true,
+   "easy_shock": true
+  }
+ },
+ "scorch_urn": {
+  "name": "燎原坛",
+  "desc": "我方留下的火焰地板多烧1回合;但这格和上下左右的友军会被烫到(干燥引燃,湿身吃火伤)",
+  "cost": "邻格友军引燃",
+  "tags": [
+   "fire"
+  ],
+  "hooks": {
+   "floor_extra": 1,
+   "scorch_allies": true
+  }
+ },
+ "rivet": {
+  "name": "裂铆",
+  "desc": "我方物理命中直接拆掉对方外层甲,不必先打出破绽;但我方被物理打中时,自己的外层甲也会裂开",
+  "cost": "挨打即裂甲",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "strip_fresh": true,
+   "brittle_self": true
+  }
+ },
+ "ice_rut": {
+  "name": "冰辙",
+  "desc": "我方击退滑过冰面时再多滑1格;但我方自己走上冰面时,也会沿这一步的方向多滑出去(冰面滑距+这1格),后面的路线取消",
+  "cost": "走上冰也滑",
+  "tags": [
+   "ice",
+   "physical"
+  ],
+  "hooks": {
+   "ice_slide_bonus": 1,
+   "self_slip": true
+  }
+ },
+ "gore": {
+  "name": "撞角",
+  "desc": "我方造成的击退+1格,更容易把人撞进墙里破绽;但我方被击退时也多退1格",
+  "cost": "被击退+1",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "knock_bonus": 1,
+   "knocked_extra": 1
+  }
+ },
+ "faceplate": {
+  "name": "偏面",
+  "desc": "我方持盾时,正面的盾多扛一次砸击才破;但从侧面或背后打来的物理不计甲,并让自己进入破绽",
+  "cost": "侧面甲不算且破绽",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "shield_hold": true,
+   "flank_open": true
+  }
+ },
+ "shear": {
+  "name": "裂风",
+  "desc": "我方风技多推1格;但目标旁边的友军也会被同一阵风推开",
+  "cost": "友军挨风",
+  "tags": [
+   "wind"
+  ],
+  "hooks": {
+   "wind_bonus": 1,
+   "wind_allies": true
+  }
+ },
+ "tamp": {
+  "name": "夯泥",
+  "desc": "我方立的土墙多扛1次撞击;但我方踩上碎土会把它踩成泥,这一步按泥地算(更慢,并且湿身)",
+  "cost": "踩碎土成泥",
+  "tags": [
+   "earth"
+  ],
+  "hooks": {
+   "wall_brace": 1,
+   "rubble_mud": true
+  }
+ },
+ "sapwood": {
+  "name": "导电木",
+  "desc": "露在外面的木甲、木盾也引雷:挨雷触电、破绽,盖住处无视魔防。敌方的木甲同样引雷",
+  "cost": "木甲引雷",
+  "event_only": true,
+  "tags": [
+   "lightning",
+   "wood"
+  ],
+  "hooks": {
+   "wood_conducts": true
+  }
+ },
+ "blood_nail": {
+  "name": "血锈钉",
+  "desc": "击杀敌人时击杀者回复3HP,并凹一件自己的完好甲(已凹的甲裂开,部位可裸露);没有甲可付时上限永久-1,营地疗伤补不回",
+  "cost": "击杀凹甲或扣上限",
+  "tags": [
+   "physical",
+   "heal"
+  ],
+  "hooks": {
+   "kill_heal": 3,
+   "kill_pay": true,
+   "kill_cap": 1
+  }
+ },
+ "thrift_scale": {
+  "name": "俭修秤",
+  "desc": "营地手工修理不限件数,每件按商店修理价的一半,并敲平凹痕修到完好;商店标价×1.5",
+  "cost": "店价×1.5",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "camp_repair_half": true,
+   "shop_price_mult": 1.5
+  }
+ },
+ "bench_book": {
+  "name": "候补簿",
+  "desc": "战后把上场队员一半经验(向下取整)挪给没上场的替补;上场队员本场伤害-1,但打在破绽上不减",
+  "cost": "上场伤害-1",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "bench_xp": 0.5,
+   "dealt_cut": 1,
+   "open_full": true
+  }
+ },
+ "tide_cloth": {
+  "name": "潮巾",
+  "desc": "治疗量+2;受治疗者湿身(雷击触电并破绽,沾水再吃冰会直接冻结)",
+  "cost": "受治疗者湿身",
+  "tags": [
+   "heal",
+   "water"
+  ],
+  "hooks": {
+   "heal_bonus": 2,
+   "heal_wet": true
+  }
+ },
+ "haste_sight": {
+  "name": "疾准",
+  "desc": "瞄准窗口更长,准星跟手更快;但打空或擦过会让自己进入破绽",
+  "cost": "打空自露破绽",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "aim_time": 0.4,
+   "aim_ease": 1.35,
+   "miss_expose": true
+  }
+ },
+ "edge_dent": {
+  "name": "凹锋",
+  "desc": "处决热区略放大;但命中后正用的武器凹一档(已凹则裂开脱落)。盾撞凹的是盾",
+  "cost": "命中凹武器或盾",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "hot_extra": 0.12,
+   "hit_nick": true
+  }
+ },
+ "hunt_gap": {
+  "name": "追隙",
+  "desc": "打在破绽上的伤害+2;但这道破绽超时后,那个敌人的下一次命中更重,并让你进入破绽",
+  "cost": "破绽超时遭反咬",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "hunt_bonus": 2,
+   "late_riposte": true,
+   "riposte_bonus": 3
+  }
+ },
+ "wide_pupil": {
+  "name": "宽瞳",
+  "desc": "头盔眼孔更好瞄准;但自己的头只要挨一次重击就会残疾(操控下降,之后更难瞄)",
+  "cost": "头伤一次就残",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "eye_scale": 1.6,
+   "head_frail": true
+  }
+ },
+ "spark_mat": {
+  "name": "余电",
+  "desc": "我方雷击把水蒸发干之后,那格留下火花地板,谁踩上去都会触电并破绽;铁甲会把火花引进身体。但我方自己踩上湿格也会触电并破绽",
+  "cost": "踩湿即触电",
+  "tags": [
+   "lightning",
+   "water"
+  ],
+  "hooks": {
+   "evap_spark": true,
+   "wet_live": true
+  }
+ },
+ "long_wick": {
+  "name": "长芯",
+  "desc": "我方留下的火焰地板挨一次水还咬着,第二下水才灭;但我方被泼水或踩进水里时,专注被浇灭1点",
+  "cost": "泼水掉专注",
+  "tags": [
+   "fire",
+   "water"
+  ],
+  "hooks": {
+   "flame_cling": true,
+   "douse_focus": 1
+  }
+ },
+ "thin_ice": {
+  "name": "薄冰",
+  "desc": "我方把湿地冻成的冰,击退滑行再多1格;谁在这层冰上停住都进入破绽。自己走上去也会多滑1格,然后落地破绽",
+  "cost": "落地破绽",
+  "tags": [
+   "ice"
+  ],
+  "hooks": {
+   "slick_ice": true
+  }
+ },
+ "mud_lag": {
+  "name": "滞泥",
+  "desc": "我方在泥里照常走路,不再多花那一档移动;但离开泥的下一回合失速,移动-1",
+  "cost": "离泥失速",
+  "tags": [
+   "water",
+   "earth"
+  ],
+  "hooks": {
+   "mud_free": true,
+   "mud_stall": true
+  }
+ },
+ "crack_back": {
+  "name": "裂甲反震",
+  "desc": "被物理打中还挡着的甲时,该部位的甲全部脱落,部位直接裸露;打你的人进入破绽",
+  "cost": "被打中的部位直接裸露",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "crack_back": true
+  }
+ },
+ "stud_mail": {
+  "name": "铆钉加固",
+  "desc": "完好甲挨的第一下物理不留凹痕;一旦凹过,营地要把这件从破损修回来就按商店修理价花钱,曾经凹过的再翻倍,修完仍是凹的",
+  "cost": "凹过的甲营地双倍金",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "stud_guard": true,
+   "stud_tax": 1
+  }
+ },
+ "thin_seam": {
+  "name": "薄刃缝",
+  "desc": "有甲的部位裂开更大的甲缝,从缝里好处决,而且缝绕过护甲;甲还罩着时物理减伤+1",
+  "cost": "甲缝更大,容易处决",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "seam_scale": 1.8,
+   "armor_pad": 1
+  }
+ },
+ "bare_rush": {
+  "name": "弃盔冲锋",
+  "desc": "头上没有完好护甲时,近战冲刺多1格;也是在这个时候,头挨一次重击就会残疾。戴回头盔就没有这格,头也不再更脆",
+  "cost": "无盔时头一次重击就残",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "bare_lunge": 1,
+   "bare_head": true
+  }
+ },
+ "stub_arm": {
+  "name": "断臂契",
+  "desc": "开战时我方手臂受伤残疾(威力与技巧按残疾下降,本场结束消退,不是封印);手臂还残疾时,近战命中直接拆掉对方受击部位的外层甲。远程不拆,手也没有被失能锁死",
+  "cost": "手臂本场残疾",
+  "tags": [
+   "physical",
+   "bind"
+  ],
+  "hooks": {
+   "self_disable": ["arm"],
+   "melee_break": true
+  }
+ },
+ "lame_hunt": {
+  "name": "跛足猎",
+  "desc": "开战时我方腿受伤残疾并失能到战斗结束(移动下降、不能助跑、不能闪避,战后消退);腿还伤着时远程射程+1。腿好了射程就回到原样",
+  "cost": "腿本场残疾失能",
+  "tags": [
+   "physical",
+   "bind"
+  ],
+  "hooks": {
+   "self_disable": ["leg"],
+   "self_bind": ["leg"],
+   "hunt_range": 1
+  }
+ },
+ "snap_wrist": {
+  "name": "折腕",
+  "desc": "近战打伤敌人时,对方手臂失能,哪怕这一下没打在手上;你自己的手臂也一起失能,下一手需要手臂的物理技用不出",
+  "cost": "自己手臂失能",
+  "tags": [
+   "physical",
+   "bind"
+  ],
+  "hooks": {
+   "trade_bind": "arm"
+  }
+ },
+ "blood_seep": {
+  "name": "血渗符",
+  "desc": "开战时我方进入破绽;我方之后造成的破绽多持续1回合。敌方造成的破绽不加时",
+  "cost": "开战就破绽",
+  "tags": [
+   "physical",
+   "bind"
+  ],
+  "hooks": {
+   "self_expose": true,
+   "expose_rounds": 1
+  }
+ },
+ "rush_file": {
+  "name": "急修锉",
+  "desc": "休息或疗伤时免费修好1件破损装备,不必放弃回血；修好的必留凹痕,甲重新护身但能被撬掉",
+  "cost": "修完必留凹",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "rush_file": 1
+  }
+ },
+ "credit_nail": {
+  "name": "赊账钉",
+  "desc": "商店按件修理的价格减半,别的货不降；买下修理的那个人下一场开战就进入破绽。没买修理则不破绽",
+  "cost": "买修者下场开战破绽",
+  "tags": [
+   "physical"
+  ],
+  "hooks": {
+   "repair_half": true
+  }
+ },
+ "tar_pot": {
+  "name": "焦油罐",
+  "desc": "在营地给最重的一件未破甲涂上防火层,火伤大减,甲破则这层失效；涂过的人下一场湿身,挨雷会触电并破绽",
+  "cost": "涂完下场湿身",
+  "tags": [
+   "fire",
+   "water"
+  ],
+  "hooks": {
+   "tar_pot": true
+  }
+ },
+ "blood_bag": {
+  "name": "血税袋",
+  "desc": "进入营地时,还活着的人先回复2点生命,再永久减少1点上限；基地血量一起减,疗伤补不回",
+  "cost": "永久上限-1",
+  "tags": [
+   "heal"
+  ],
+  "hooks": {
+   "camp_sip": 2,
+   "camp_tax": 1
+  }
+ },
+ "shell_clutch": {
+  "name": "壳抱",
+  "desc": "持蛋撞墙时,完好的躯干甲替蛋裂开,蛋留在身上;没有这件甲,蛋照旧掉或碎。人仍会破绽",
+  "cost": "护蛋甲裂开",
+  "tags": [
+   "egg",
+   "physical"
+  ],
+  "hooks": {
+   "egg_shell": true
+  }
+ },
+ "lure_egg": {
+  "name": "引雏",
+  "desc": "持蛋的近战命中让目标进入破绽;敌人把持蛋者追得更紧",
+  "cost": "持蛋被追得更紧",
+  "tags": [
+   "egg",
+   "physical"
+  ],
+  "hooks": {
+   "egg_mark": true,
+   "egg_chase": 3
+  }
+ },
+ "brood_mire": {
+  "name": "窝径",
+  "desc": "持蛋离开空地或土地时,那格变成泥;持蛋时移动-1",
+  "cost": "持蛋移动-1",
+  "tags": [
+   "egg",
+   "earth"
+  ],
+  "hooks": {
+   "egg_trail": true,
+   "egg_slow": 1
+  }
+ },
+ "brace_egg": {
+  "name": "壳撑",
+  "desc": "持蛋时破绽不再把护甲减半,甲仍按满值挡;但持蛋挨到物理就会进入破绽",
+  "cost": "持蛋挨物理即破绽",
+  "tags": [
+   "egg",
+   "physical"
+  ],
+  "hooks": {
+   "egg_brace": true,
+   "egg_open": true
+  }
+ },
+ "mist_sight": {
+  "name": "雾探",
+  "desc": "下一步还没走过的节点能看清是战、店、精英还是事件;走进火焰、积水或泥要多耗1步",
+  "cost": "危险格多耗1步",
+  "tags": ["hybrid"],
+  "hooks": {
+   "fog_sight": true,
+   "danger_tax": 1
+  }
+ },
+ "shortcut_nail": {
+  "name": "捷径钉",
+  "desc": "选路时可以跳过1格危险(火、积水或泥),不踩上去;落地的那格变成泥,人会湿。一回合只能跳一次",
+  "cost": "落地变泥并湿身",
+  "tags": ["hybrid"],
+  "hooks": {
+   "nail_skip": true
+  }
+ },
+ "shop_bell": {
+  "name": "店铃",
+  "desc": "商店把装备、遗物、修理、治疗的价钱写成价目,修理少收一档;这层还能走的岔路上会提前冒出精英",
+  "cost": "岔路上提前出精英",
+  "tags": ["hybrid"],
+  "hooks": {
+   "bell_shop": true,
+   "early_elite": true
+  }
+ },
+ "fork_bait": {
+  "name": "岔路饵",
+  "desc": "事件节点多一条能走的岔路;这条岔上的下一战必有一格导电水洼或火焰地板",
+  "cost": "岔上有水洼或火",
+  "tags": ["hybrid"],
+  "hooks": {
+   "fork_bait": true
+  }
+ },
+ "scout_lens": {
+  "name": "探隙镜",
+  "desc": "头盔眼孔放大,更好瞄破绽缝;开战时我方进入破绽",
+  "cost": "开战就破绽",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "eye_scale": 1.5,
+   "self_expose": true
+  }
+ },
+ "elite_lure": {
+  "name": "精英饵",
+  "desc": "战斗与宝箱金币×1.3(猎精英掉落更肥);开战时我方进入破绽",
+  "cost": "开战就破绽",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "gold_gain_mult": 1.3,
+   "self_expose": true
+  }
+ },
+ "light_pack": {
+  "name": "轻装囊",
+  "desc": "水洼、泥进入消耗-1(最低0),轻装更好探路;自己被物理命中时外层甲裂开",
+  "cost": "挨打即裂甲",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "wet_discount": 1,
+   "brittle_self": true
+  }
+ },
+ "mire_nose": {
+  "name": "泥鼻",
+  "desc": "在泥里照常走路不再减速;但我方踩上碎土会把它踩成泥,这一步按泥地算并湿身",
+  "cost": "踩碎土成泥并湿身",
+  "tags": [
+   "earth",
+   "hybrid"
+  ],
+  "hooks": {
+   "mud_free": true,
+   "rubble_mud": true
+  }
+ },
+ "guard_rim": {
+  "name": "盾缘",
+  "desc": "我方持盾时,正面的盾多扛一次砸击才破;开战时我方进入破绽",
+  "cost": "开战就破绽",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "shield_hold": true,
+   "self_expose": true
+  }
+ },
+ "pad_coif": {
+  "name": "厚巾",
+  "desc": "护甲还在时物理减伤+1;但我方湿身时移动-1",
+  "cost": "湿身移速-1",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "armor_pad": 1,
+   "wet_slow": 1
+  }
+ },
+ "nail_plate": {
+  "name": "钉板",
+  "desc": "完好甲挨的第一下物理不留凹痕;但我方被击退时多退1格",
+  "cost": "被击退+1",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "stud_guard": true,
+   "knocked_extra": 1
+  }
+ },
+ "ward_mire": {
+  "name": "沼守",
+  "desc": "每场战斗首次将受致命伤时保留1HP;但我方踩上碎土会把它踩成泥,这一步按泥地算并湿身",
+  "cost": "踩碎土成泥并湿身",
+  "tags": [
+   "physical",
+   "earth",
+   "hybrid"
+  ],
+  "hooks": {
+   "once_survive": true,
+   "rubble_mud": true
+  }
+ },
+ "haste_spike": {
+  "name": "急步钉",
+  "desc": "移速+1;开战时我方失速1回合",
+  "cost": "开战失速",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "move_bonus": 1,
+   "start_lag": true
+  }
+ },
+ "rest_sigil": {
+  "name": "缓息符",
+  "desc": "待机回复+1专注;该回合不能弹反反击",
+  "cost": "待机不能反击",
+  "tags": [
+   "heal",
+   "hybrid"
+  ],
+  "hooks": {
+   "wait_focus": 1,
+   "wait_mute": true
+  }
+ },
+ "first_badge": {
+  "name": "抢先徽",
+  "desc": "己方首回合移速再+1;开战时我方进入破绽(先手序尚未接入)",
+  "cost": "开战就破绽",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "self_expose": true,
+   "first_move": 1
+  }
+ },
+ "mire_anchor": {
+  "name": "拖泥锚",
+  "desc": "敌人移动结束时若与持有者相邻则失速1回合;持有者离开泥也失速1回合",
+  "cost": "离泥失速",
+  "tags": [
+   "earth",
+   "hybrid"
+  ],
+  "hooks": {
+   "mud_stall": true,
+   "adj_lag": true
+  }
+ },
+ "price_glass": {
+  "name": "标价镜",
+  "desc": "商店每件装备写出材质和覆盖部位;本层商店装备少上架1件",
+  "cost": "本层店货少1件",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "label_glass": true,
+   "shop_equip_cut": 1
+  }
+ },
+ "haggle_scar": {
+  "name": "讨价疤",
+  "desc": "买装备可议一次价少付一档;议完后领队下场开战破绽",
+  "cost": "议价后领队下场破绽",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "haggle": true
+  }
+ },
+ "pawn_hammer": {
+  "name": "典当锤",
+  "desc": "营地可拆一件外层甲换钱(凹甲也给半价);拆完的人下场开战破绽,该部位可能裸露",
+  "cost": "拆甲的人下场破绽",
+  "tags": [
+   "physical",
+   "hybrid"
+  ],
+  "hooks": {
+   "pawn_camp": true
+  }
+ },
+ "night_bell": {
+  "name": "夜市铃",
+  "desc": "地图上多1个商店节点;每次离开商店后,下一战必出1到2格火焰地板",
+  "cost": "离店后下一战有火焰地板",
+  "tags": [
+   "fire",
+   "hybrid"
+  ],
+  "hooks": {
+   "night_shop": true,
+   "shop_fire": 2
+  }
+ },
+ "full_key": {
+  "name": "满仓钥",
+  "desc": "战斗与宝箱金币×1.25；商店标价×1.25",
+  "cost": "店价×1.25",
+  "tags": [
+   "hybrid"
+  ],
+  "hooks": {
+   "gold_gain_mult": 1.25,
+   "shop_price_mult": 1.25
+  }
+ },
+ "lucky_plate": {
+  "name": "护心铜",
+  "desc": "每场战斗可硬扛一次致死伤留1HP；满血时受到的伤害+1",
+  "cost": "满血承伤+1",
+  "tags": [
+   "physical",
+   "guard"
+  ],
+  "hooks": {
+   "once_survive": true,
+   "taken_if_full": 1
+  }
+ },
+ "reed_charm": {
+  "name": "芦苇护符",
+  "desc": "湿格移动更省力；潮湿时护甲吸收物理一击",
+  "cost": "偏湿战，干地无加成",
+  "tags": [
+   "water",
+   "guard"
+  ],
+  "hooks": {
+   "wet_discount": 1,
+   "soak_armor": true
+  }
+ },
+ "root_tea": {
+  "name": "草根茶",
+  "desc": "我方治疗量+2；被治疗者湿身(怕雷)",
+  "cost": "治疗附带湿身",
+  "tags": [
+   "heal",
+   "water"
+  ],
+  "hooks": {
+   "heal_bonus": 2,
+   "heal_wet": true
+  }
+ },
+ "storm_cup": {
+  "name": "雷雨盏",
+  "desc": "对导电目标威力+1；自己即使不湿被雷也会触电破绽",
+  "cost": "不湿也易触电",
+  "tags": [
+   "lightning",
+   "water"
+  ],
+  "hooks": {
+   "power_vs_conductive": 1,
+   "easy_shock": true
+  }
+ },
+ "wet_bolt": {
+  "name": "湿雷符",
+  "desc": "自己潮湿时雷击威力+2；自己即使不湿被雷也会触电破绽",
+  "cost": "不湿也易触电",
+  "tags": [
+   "water",
+   "lightning"
+  ],
+  "hooks": {
+   "power_if_wet_lightning": 2,
+   "easy_shock": true
+  }
+ }
+}

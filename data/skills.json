@@ -1,0 +1,937 @@
+{
+ "_doc": "技能。category: physical/magic/counter。kind: melee/ranged/area/quake/self/ally/step/terrain/passive/heal/cleanse/mend。shape: square|cross|line|row=普通攻击战场形状。strike_style/strike_shape: 普通出手手感。execute: 处决瞄准(对破绽/裸露追击进镜)的独立配置,字段 shape/size/hits/mult/gaps,可选 style/thick/dir/r/w/h。防御招:guard_stance 正面减伤+近战弹反破绽;ward_vitals 本回合头/躯干不处决;cover_ally 替相邻队友挡;patch_gear 临时修好破甲;dodge_step 移一格闪下一击。ai.when: threatened/wounded/broken/ally_adjacent + chance。min_intellect: 升级可学门槛(智力)。",
+ "bolt": {
+  "name": "雷击",
+  "kind": "ranged",
+  "range": 4,
+  "power": 4,
+  "element": "lightning",
+  "category": "magic",
+  "desc": "保底雷技:无冷却、不耗专注。处决是细雷针,能戳眼孔甲缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.017, "hits": 1, "mult": 4.6, "gaps": true}
+ },
+ "splash": {
+  "name": "水泼",
+  "kind": "area",
+  "range": 3,
+  "radius": 1,
+  "power": 0,
+  "element": "water",
+  "category": "magic",
+  "desc": "保底水技:方形湿身。处决是一团水砸,宽、难打要害",
+  "shape": "square",
+  "strike_style": "smash",
+  "execute": {"shape": "smash", "size": 0.26, "hits": 1, "mult": 2.0, "gaps": false}
+ },
+ "analyze": {
+  "name": "解析",
+  "kind": "passive",
+  "desc": "查看敌人抗性与各部位护甲",
+  "category": "passive"
+ },
+ "sig_compact": {
+  "name": "矮身",
+  "kind": "passive",
+  "desc": "身形紧凑,物理闪避+1",
+  "category": "passive",
+  "hooks": {"evade": 1}
+ },
+ "sig_grab": {
+  "name": "贴身",
+  "kind": "passive",
+  "desc": "近战命中时威力+1",
+  "category": "passive",
+  "hooks": {"melee_power": 1}
+ },
+ "sig_wall": {
+  "name": "坚壁",
+  "kind": "passive",
+  "desc": "正面格挡近战,盾破了也挡",
+  "category": "passive",
+  "hooks": {"block_front": true}
+ },
+ "sig_edge": {
+  "name": "刃窗",
+  "kind": "passive",
+  "desc": "技巧瞄准窗口再长一档",
+  "category": "passive",
+  "hooks": {"skill_window": 1}
+ },
+ "sig_scale": {
+  "name": "鳞甲",
+  "kind": "passive",
+  "desc": "受到的火焰伤害-1",
+  "category": "passive",
+  "hooks": {"fire_flat": 1}
+ },
+ "sig_sap": {
+  "name": "汲露",
+  "kind": "passive",
+  "desc": "站在草地上额外回复1点",
+  "category": "passive",
+  "hooks": {"grass_regen": 1}
+ },
+ "sig_ash": {
+  "name": "薪火",
+  "kind": "passive",
+  "desc": "火系法术少耗1点专注",
+  "category": "passive",
+  "hooks": {"fire_focus": 1}
+ },
+ "sig_mercy": {
+  "name": "慈手",
+  "kind": "passive",
+  "desc": "治疗量+1",
+  "category": "passive",
+  "hooks": {"heal_bonus": 1}
+ },
+ "sig_arc": {
+  "name": "连弧",
+  "kind": "passive",
+  "desc": "雷击额外连锁1个近处目标",
+  "category": "passive",
+  "hooks": {"chain_lightning": 1}
+ },
+ "strike": {
+  "name": "重击",
+  "kind": "melee",
+  "range": 1,
+  "power": 3,
+  "push_speed": 1,
+  "category": "physical",
+  "desc": "近战重击:破绽时可瞄准部位;躯干无甲=要害。处决是中等砸团",
+  "strike_style": "smash",
+  "execute": {"shape": "smash", "size": 0.16, "hits": 1, "mult": 3.5, "gaps": false}
+ },
+ "quake": {
+  "name": "震地",
+  "kind": "quake",
+  "range": 0,
+  "power": 2,
+  "push_cells": 1,
+  "cooldown": 2,
+  "ai": {
+   "when": "adjacent",
+   "min": 2,
+   "chance": 0.35
+  },
+  "category": "physical",
+  "needs": [
+   "leg"
+  ],
+  "desc": "震地波:打周围相邻敌人并各推开1格",
+  "strike_style": "smash"
+ },
+ "entangle": {
+  "name": "缠绕",
+  "kind": "ranged",
+  "range": 2,
+  "power": 1,
+  "status": "rooted",
+  "cooldown": 2,
+  "category": "magic",
+  "desc": "造成伤害并缠绕目标1回合:不能移动、不能闪避"
+ },
+ "anchor": {
+  "name": "扎根",
+  "kind": "self",
+  "range": 0,
+  "power": 0,
+  "status": "anchored",
+  "cooldown": 3,
+  "ai": {
+   "when": "threatened"
+  },
+  "category": "magic",
+  "desc": "自己扎根1回合:不能移动、不会被击退、不能闪避"
+ },
+ "lash": {
+  "name": "藤鞭",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 1,
+  "category": "physical",
+  "desc": "近战抽打。处决是一条斜抽,不好穿缝",
+  "strike_style": "slash",
+  "execute": {"shape": "slash", "size": 0.26, "thick": 0.040, "hits": 1, "mult": 3.2, "gaps": false}
+ },
+ "fireball": {
+  "name": "火球",
+  "kind": "ranged",
+  "range": 4,
+  "power": 2,
+  "element": "fire",
+  "category": "magic",
+  "desc": "中距火球:冷却1,耗专注1。高阶火:非水地形留1回合火焰地板;可燃物加时;未湿身则引燃。处决是小火核,能戳缝",
+  "cooldown": 1,
+  "focus_cost": 1,
+  "strike_style": "thrust",
+  "min_intellect": 2,
+  "fire_floor": true,
+  "ignite": true,
+  "execute": {"shape": "thrust", "size": 0.020, "hits": 1, "mult": 4.2, "gaps": true}
+ },
+ "flame": {
+  "name": "火焰",
+  "kind": "ranged",
+  "range": 3,
+  "power": 2,
+  "element": "fire",
+  "category": "magic",
+  "desc": "保底火技:无冷却、不耗专注。处决是细火针,能戳眼孔甲缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.018, "hits": 1, "mult": 4.4, "gaps": true}
+ },
+ "freeze": {
+  "name": "冰冻",
+  "category": "magic",
+  "kind": "ranged",
+  "range": 3,
+  "power": 1,
+  "element": "ice",
+  "desc": "保底冰技:无冷却、不耗专注。处决是细冰针,能戳缝",
+  "strike_style": "thrust",
+  "min_intellect": 1,
+  "execute": {"shape": "thrust", "size": 0.017, "hits": 1, "mult": 4.2, "gaps": true}
+ },
+ "wind": {
+  "name": "风推",
+  "category": "magic",
+  "kind": "ranged",
+  "range": 3,
+  "power": 0,
+  "push": 1,
+  "desc": "保底风技:推开1格,无冷却、不耗专注。处决是细风针",
+  "wind": true,
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.020, "hits": 1, "mult": 3.6, "gaps": true}
+ },
+ "throw": {
+  "name": "投掷",
+  "category": "physical",
+  "kind": "ranged",
+  "range": 4,
+  "power": 4,
+  "throw": true,
+  "desc": "投石。处决是小石点,能戳缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.022, "hits": 1, "mult": 4.0, "gaps": true}
+ },
+ "earthwall": {
+  "name": "土墙",
+  "category": "magic",
+  "kind": "terrain",
+  "range": 3,
+  "into": "wall",
+  "need_none": [
+   "solid",
+   "wet",
+   "fire"
+  ],
+  "cooldown": 3,
+  "desc": "在空地立起土墙挡路;不能建在实心、积水或火焰上"
+ },
+ "raise": {
+  "name": "土起",
+  "category": "magic",
+  "kind": "terrain",
+  "range": 2,
+  "into": "wall",
+  "need_all": [
+   "dirt"
+  ],
+  "desc": "把泥土抬成土墙;只能选泥土格"
+ },
+ "mudwave": {
+  "name": "泥浪",
+  "category": "magic",
+  "kind": "area",
+  "range": 0,
+  "radius": 1,
+  "power": 1,
+  "element": "water",
+  "self_target": true,
+  "cooldown": 2,
+  "desc": "近身泥浪。处决是一团泥砸,难打要害",
+  "shape": "square",
+  "strike_style": "smash",
+  "execute": {"shape": "smash", "size": 0.22, "hits": 1, "mult": 2.0, "gaps": false}
+ },
+ "heal": {
+  "name": "治愈术",
+  "kind": "heal",
+  "range": 3,
+  "power": 5,
+  "category": "magic",
+  "harm_foe": true,
+  "desc": "我方一人回复5HP;对敌人造成等量魔法伤害(弱远程)",
+  "min_intellect": 1
+ },
+ "light_bolt": {
+  "name": "光弹",
+  "kind": "ranged",
+  "range": 3,
+  "power": 2,
+  "category": "magic",
+  "desc": "弱光弹。治疗师开局远程,不吃元素层门。处决是细光点,能戳缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.020, "hits": 1, "mult": 3.2, "gaps": true}
+ },
+ "cleanse": {
+  "name": "净化",
+  "kind": "cleanse",
+  "range": 3,
+  "power": 0,
+  "category": "magic",
+  "cooldown": 2,
+  "desc": "解除部位失能/缠绕/燃烧/冻结/致盲等",
+  "min_intellect": 2
+ },
+ "mend": {
+  "name": "包扎",
+  "kind": "mend",
+  "range": 1,
+  "power": 3,
+  "category": "physical",
+  "cooldown": 99,
+  "desc": "恢复3点重伤扣掉的上限并治好一处伤(每战一次)"
+ },
+ "head_bash": {
+  "name": "盾击头",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "bind": "head",
+  "desc": "打伤头部:头部暂时失能(1回合),不能施法",
+  "strike_style": "smash"
+ },
+ "arm_lock": {
+  "name": "卸臂",
+  "kind": "melee",
+  "range": 1,
+  "power": 1,
+  "push_speed": 0,
+  "category": "physical",
+  "bind": "arm",
+  "desc": "打伤手臂:手部暂时失能(1回合),不能用武器技",
+  "strike_style": "smash"
+ },
+ "leg_sweep": {
+  "name": "扫腿",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "bind": "leg",
+  "needs": [
+   "leg"
+  ],
+  "desc": "扫伤腿部:腿部暂时失能(1回合),移动-1、无法助跑、失去闪避",
+  "strike_style": "slash"
+ },
+ "twin_slash": {
+  "name": "双镰",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "hits": 2,
+  "parallel": 2,
+  "parallel_gap": 0.14,
+  "desc": "一次瞄准,两条平行斜斩同时判定。处决仍是双排,不好穿缝",
+  "strike_style": "slash",
+  "strike_shape": "twin_slash",
+  "execute": {"shape": "twin_slash", "size": 0.24, "hits": 2, "mult": 3.4, "gaps": false}
+ },
+ "penta_thrust": {
+  "name": "五连突刺",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "hits": 5,
+  "desc": "一次瞄准,五点簇刺按虚影覆盖同时判定。处决五点更细,能戳甲缝",
+  "strike_style": "thrust",
+  "strike_shape": "thrust_5",
+  "execute": {"shape": "thrust_5", "size": 0.018, "hits": 5, "mult": 4.8, "gaps": true}
+ },
+ "shoot": {
+  "name": "射击",
+  "kind": "ranged",
+  "range": 5,
+  "power": 3,
+  "category": "physical",
+  "shot": true,
+  "desc": "物理远程。处决是细矢,能戳眼孔甲缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.018, "hits": 1, "mult": 4.4, "gaps": true}
+ },
+ "bite": {
+  "name": "撕咬",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "bind": "leg",
+  "needs": [],
+  "desc": "咬伤腿部(腿部失能)",
+  "strike_style": "smash"
+ },
+ "dark_bolt": {
+  "name": "暗弹",
+  "kind": "ranged",
+  "range": 4,
+  "power": 3,
+  "category": "magic",
+  "needs": [],
+  "status": "shocked",
+  "desc": "无头者以铠甲施法,不需要头。处决是细暗针,能戳缝",
+  "strike_style": "thrust",
+  "min_intellect": 1,
+  "execute": {"shape": "thrust", "size": 0.018, "hits": 1, "mult": 4.2, "gaps": true}
+ },
+ "sweep": {
+  "name": "横扫",
+  "kind": "quake",
+  "range": 0,
+  "power": 3,
+  "push_cells": 1,
+  "cooldown": 2,
+  "category": "physical",
+  "ai": {
+   "when": "adjacent",
+   "min": 1,
+   "chance": 1.0
+  },
+  "desc": "打击并推开相邻全体",
+  "strike_style": "slash"
+ },
+ "frost_breath": {
+  "name": "冰息",
+  "kind": "area",
+  "range": 3,
+  "radius": 1,
+  "power": 2,
+  "element": "ice",
+  "category": "magic",
+  "cooldown": 2,
+  "desc": "范围冰:湿身冻结;冷却2,耗专注1。处决是一团冰砸,难打要害",
+  "focus_cost": 1,
+  "shape": "square",
+  "strike_style": "smash",
+  "min_intellect": 2,
+  "execute": {"shape": "smash", "size": 0.24, "hits": 1, "mult": 2.0, "gaps": false}
+ },
+ "guard": {
+  "name": "坚守",
+  "kind": "self",
+  "range": 0,
+  "cooldown": 2,
+  "category": "physical",
+  "needs": [
+   "arm"
+  ],
+  "status": "anchored",
+  "desc": "本回合+下回合免击退,站桩"
+ },
+ "spark_field": {
+  "name": "电场",
+  "kind": "area",
+  "range": 3,
+  "radius": 1,
+  "power": 2,
+  "element": "lightning",
+  "cooldown": 2,
+  "category": "magic",
+  "needs": [
+   "head"
+  ],
+  "desc": "范围雷,蒸发湿:冷却2,耗专注1。处决是一团电砸,难打要害",
+  "focus_cost": 1,
+  "shape": "square",
+  "strike_style": "smash",
+  "min_intellect": 2,
+  "execute": {"shape": "smash", "size": 0.24, "hits": 1, "mult": 2.0, "gaps": false}
+ },
+ "cinder": {
+  "name": "余烬",
+  "kind": "ranged",
+  "range": 4,
+  "power": 2,
+  "element": "fire",
+  "category": "magic",
+  "needs": [
+   "head"
+  ],
+  "desc": "远程火。高阶火:非水地形留1回合火焰地板;可燃物加时;未湿身则引燃。处决是细火核,能戳缝",
+  "strike_style": "thrust",
+  "min_intellect": 2,
+  "fire_floor": true,
+  "ignite": true,
+  "execute": {"shape": "thrust", "size": 0.020, "hits": 1, "mult": 4.2, "gaps": true}
+ },
+ "sprout": {
+  "name": "催芽",
+  "kind": "terrain",
+  "range": 3,
+  "into": "grass",
+  "need_none": [
+   "solid",
+   "wet",
+   "fire"
+  ],
+  "cooldown": 2,
+  "category": "magic",
+  "needs": [
+   "head"
+  ],
+  "desc": "把土地/空地变成草地(树精灵站上面回血)",
+  "min_intellect": 1
+ },
+ "blaze": {
+  "name": "烈焰",
+  "kind": "ranged",
+  "range": 5,
+  "power": 3,
+  "element": "fire",
+  "category": "magic",
+  "needs": [
+   "head"
+  ],
+  "desc": "远射高威力火:冷却2,耗专注2。高阶火:非水地形留1回合火焰地板;可燃物加时;未湿身则引燃。处决是极细火针",
+  "cooldown": 2,
+  "focus_cost": 2,
+  "strike_style": "thrust",
+  "min_intellect": 3,
+  "fire_floor": true,
+  "ignite": true,
+  "execute": {"shape": "thrust", "size": 0.016, "hits": 1, "mult": 4.8, "gaps": true}
+ },
+ "inferno": {
+  "name": "业火",
+  "kind": "area",
+  "range": 3,
+  "radius": 2,
+  "power": 2,
+  "element": "fire",
+  "category": "magic",
+  "cooldown": 3,
+  "needs": [
+   "head"
+  ],
+  "desc": "大范围火风暴:冷却3,耗专注3。高阶火:范围内非水格留火焰地板;可燃物加时;未湿身则引燃。处决是一团业火砸,很难打要害",
+  "focus_cost": 3,
+  "shape": "square",
+  "strike_style": "smash",
+  "min_intellect": 3,
+  "fire_floor": true,
+  "ignite": true,
+  "execute": {"shape": "smash", "size": 0.30, "hits": 1, "mult": 1.8, "gaps": false}
+ },
+ "gale": {
+  "name": "风刃",
+  "kind": "area",
+  "shape": "line",
+  "range": 4,
+  "length": 4,
+  "power": 2,
+  "push": 1,
+  "category": "magic",
+  "cooldown": 1,
+  "focus_cost": 1,
+  "needs": [
+   "head"
+  ],
+  "desc": "直线风刃:伤+推1;冷却1,耗专注1。处决是细风线,能穿甲缝",
+  "wind": true,
+  "strike_style": "thrust",
+  "min_intellect": 2,
+  "execute": {"shape": "line", "size": 0.38, "thick": 0.028, "hits": 1, "mult": 3.8, "gaps": true}
+ },
+ "tempest": {
+  "name": "风暴",
+  "kind": "area",
+  "shape": "cross",
+  "range": 3,
+  "radius": 2,
+  "power": 1,
+  "push": 2,
+  "category": "magic",
+  "cooldown": 2,
+  "focus_cost": 2,
+  "needs": [
+   "head"
+  ],
+  "desc": "十字强风:伤+推2;冷却2,耗专注2。处决是宽浅斜风,难打要害",
+  "wind": true,
+  "strike_style": "slash",
+  "min_intellect": 3,
+  "execute": {"shape": "slash", "size": 0.38, "thick": 0.068, "dir": [0.88, -0.20], "hits": 1, "mult": 2.4, "gaps": false}
+ },
+ "thunder_line": {
+  "name": "雷链",
+  "kind": "area",
+  "shape": "line",
+  "range": 4,
+  "length": 4,
+  "power": 3,
+  "element": "lightning",
+  "category": "magic",
+  "cooldown": 2,
+  "focus_cost": 2,
+  "needs": [
+   "head"
+  ],
+  "desc": "直线雷击:冷却2,耗专注2。处决是细雷线,能穿甲缝",
+  "strike_style": "thrust",
+  "min_intellect": 2,
+  "execute": {"shape": "line", "size": 0.36, "thick": 0.028, "hits": 1, "mult": 4.0, "gaps": true}
+ },
+ "tide": {
+  "name": "潮汐",
+  "kind": "area",
+  "shape": "cross",
+  "range": 3,
+  "radius": 2,
+  "power": 0,
+  "element": "water",
+  "category": "magic",
+  "cooldown": 2,
+  "focus_cost": 1,
+  "needs": [
+   "head"
+  ],
+  "desc": "十字潮水:大范围湿身;冷却2,耗专注1。处决是宽浅水斩,难打要害",
+  "strike_style": "slash",
+  "min_intellect": 2,
+  "execute": {"shape": "slash", "size": 0.40, "thick": 0.070, "dir": [0.90, -0.18], "hits": 1, "mult": 2.2, "gaps": false}
+ },
+ "frost_lance": {
+  "name": "冰矛",
+  "kind": "area",
+  "shape": "line",
+  "range": 4,
+  "length": 4,
+  "power": 2,
+  "element": "ice",
+  "category": "magic",
+  "cooldown": 2,
+  "focus_cost": 1,
+  "needs": [
+   "head"
+  ],
+  "desc": "直线冰矛:冷却2,耗专注1。处决是细冰线,能穿甲缝",
+  "strike_style": "thrust",
+  "min_intellect": 3,
+  "execute": {"shape": "line", "size": 0.36, "thick": 0.026, "hits": 1, "mult": 4.4, "gaps": true}
+ },
+ "stone_spike": {
+  "name": "石刺",
+  "kind": "area",
+  "shape": "line",
+  "range": 3,
+  "length": 3,
+  "power": 3,
+  "category": "physical",
+  "cooldown": 2,
+  "needs": [
+   "arm"
+  ],
+  "desc": "直线石刺:物理伤害;冷却2。处决是细石线,能穿甲缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "line", "size": 0.34, "thick": 0.030, "hits": 1, "mult": 4.0, "gaps": true}
+ },
+ "cleave": {
+  "name": "横斩",
+  "kind": "melee",
+  "shape": "row",
+  "width": 3,
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "cooldown": 2,
+  "needs": [
+   "arm"
+  ],
+  "desc": "横三近战:冷却2。平时打一片;处决是宽而浅的斜线,不容易打中要害",
+  "strike_style": "slash",
+  "execute": {"shape": "slash", "size": 0.42, "thick": 0.074, "dir": [0.92, -0.16], "hits": 1, "mult": 2.2, "gaps": false}
+ },
+ "lunge": {
+  "name": "突刺",
+  "kind": "melee",
+  "shape": "line",
+  "length": 2,
+  "range": 2,
+  "power": 3,
+  "push_speed": 0,
+  "category": "physical",
+  "cooldown": 1,
+  "needs": [
+   "leg"
+  ],
+  "desc": "直线冲刺(2格),需腿;冷却1。平时单线一般;处决是小点精准,能戳眼孔甲缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.016, "hits": 1, "mult": 5.0, "gaps": true}
+ },
+ "armor_break": {
+  "name": "破甲",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "cooldown": 2,
+  "strip_armor": true,
+  "needs": [
+   "arm"
+  ],
+  "desc": "近战破甲:命中即拆躯甲;冷却2。处决是砸团,难穿缝",
+  "strike_style": "smash",
+  "execute": {"shape": "smash", "size": 0.18, "hits": 1, "mult": 2.8, "gaps": false}
+ },
+ "shield_bash": {
+  "name": "盾撞",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_fixed": 1,
+  "push_speed": 0,
+  "category": "physical",
+  "needs": [
+   "arm"
+  ],
+  "need_shield": true,
+  "cooldown": 1,
+  "desc": "需完好的盾:无视体重推开1格;撞墙/树/人→破绽,推进水→湿身,推进火→燃烧。处决是盾面砸,难穿缝",
+  "push_ignite": true,
+  "strike_style": "smash",
+  "execute": {"shape": "smash", "size": 0.20, "hits": 1, "mult": 2.6, "gaps": false}
+ },
+ "weapon_throw": {
+  "name": "掷武器",
+  "kind": "ranged",
+  "range": 3,
+  "power": 3,
+  "category": "physical",
+  "needs": [
+   "arm"
+  ],
+  "throw_weapon": true,
+  "desc": "掷出手中武器远程命中(失去武器及其技能);金属武器落地成避雷针(站在上面的单位导电),走过去才能捡回。处决是武器尖点,能戳缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.020, "hits": 1, "mult": 4.2, "gaps": true}
+ },
+ "pry_armor": {
+  "name": "撬甲",
+  "kind": "melee",
+  "range": 1,
+  "power": 0,
+  "push_speed": 0,
+  "category": "physical",
+  "needs": [
+   "arm"
+  ],
+  "pry": true,
+  "cooldown": 1,
+  "desc": "无伤害:撬掉一件已受损(挨过物理打击)的装备,其覆盖部位裸露"
+ },
+ "stomp": {
+  "name": "踩踏追击",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "needs": [
+   "leg"
+  ],
+  "need_target": [
+   "exposed",
+   "bind_leg"
+  ],
+  "vital_strike": true,
+  "cooldown": 1,
+  "desc": "只能对破绽或被扫倒(腿部失能)的目标:必中要害(裸露的头优先,否则躯干)",
+  "strike_style": "smash"
+ },
+ "guard_stance": {
+  "name": "格挡架势",
+  "kind": "self",
+  "range": 0,
+  "power": 0,
+  "category": "physical",
+  "needs": ["arm"],
+  "status": "guard_stance",
+  "cooldown": 2,
+  "block_front": 0.5,
+  "parry_expose": true,
+  "ai": {"when": "threatened", "chance": 0.4},
+  "desc": "本回合正面物理减半;被贴身近战打中时弹反,使对方进入破绽"
+ },
+ "ward_vitals": {
+  "name": "护住要害",
+  "kind": "self",
+  "range": 0,
+  "power": 0,
+  "category": "physical",
+  "needs": ["arm"],
+  "status": "ward_vitals",
+  "cooldown": 2,
+  "ward_parts": ["head", "torso"],
+  "ai": {"when": "wounded", "chance": 0.65},
+  "desc": "本回合头/躯干不会被处决(心口、爆头、眼孔、甲缝都不触发处决窗口)"
+ },
+ "cover_ally": {
+  "name": "掩护",
+  "kind": "ally",
+  "range": 1,
+  "power": 0,
+  "category": "physical",
+  "needs": ["arm"],
+  "cover": true,
+  "status": "covering",
+  "cooldown": 2,
+  "ai": {"when": "ally_adjacent", "chance": 0.55},
+  "desc": "本回合替相邻队友承受攻击,用你的护甲挡"
+ },
+ "patch_gear": {
+  "name": "加固装备",
+  "kind": "self",
+  "range": 0,
+  "power": 0,
+  "category": "physical",
+  "needs": ["arm"],
+  "patch": true,
+  "patch_rounds": 2,
+  "need_broken": true,
+  "cooldown": 2,
+  "ai": {"when": "broken", "chance": 0.8},
+  "desc": "临时修好一件破损护甲(2回合),到期再裂开"
+ },
+ "dodge_step": {
+  "name": "闪避步",
+  "kind": "step",
+  "range": 1,
+  "power": 0,
+  "category": "physical",
+  "needs": ["leg"],
+  "status": "dodge_next",
+  "step": true,
+  "cooldown": 2,
+  "ai": {"when": "threatened", "chance": 0.4},
+  "desc": "移到相邻空格,闪过本回合下一次敌方打击"
+ },
+ "oil_splash": {
+  "name": "油焰泼洒",
+  "kind": "area",
+  "range": 3,
+  "radius": 1,
+  "power": 1,
+  "element": "fire",
+  "category": "magic",
+  "shape": "square",
+  "strike_style": "smash",
+  "cooldown": 1,
+  "focus_cost": 1,
+  "needs": ["head"],
+  "desc": "火术士控场:泼开一小片油焰,留火焰地板并引燃未湿身的人",
+  "fire_floor": true,
+  "ignite": true,
+  "execute": {"shape": "smash", "size": 0.22, "hits": 1, "mult": 2.2, "gaps": false}
+ },
+ "fire_floor": {
+  "name": "火毯",
+  "kind": "area",
+  "range": 3,
+  "radius": 1,
+  "power": 1,
+  "element": "fire",
+  "category": "magic",
+  "shape": "square",
+  "strike_style": "smash",
+  "cooldown": 1,
+  "focus_cost": 1,
+  "needs": ["head"],
+  "desc": "铺一片更耐久的火焰地板,比普通高阶火多留 1 回合",
+  "fire_floor": true,
+  "floor_extra": 1,
+  "execute": {"shape": "smash", "size": 0.24, "hits": 1, "mult": 2.0, "gaps": false}
+ },
+ "pyre": {
+  "name": "柴堆",
+  "kind": "area",
+  "range": 3,
+  "radius": 2,
+  "power": 2,
+  "element": "fire",
+  "category": "magic",
+  "shape": "square",
+  "strike_style": "smash",
+  "cooldown": 2,
+  "focus_cost": 2,
+  "needs": ["head"],
+  "desc": "大范围引燃,火术士控场支的终点",
+  "fire_floor": true,
+  "ignite": true,
+  "execute": {"shape": "smash", "size": 0.28, "hits": 1, "mult": 1.8, "gaps": false}
+ },
+ "strip": {
+  "name": "挑甲",
+  "kind": "melee",
+  "range": 1,
+  "power": 2,
+  "push_speed": 0,
+  "category": "physical",
+  "cooldown": 2,
+  "strip_armor": true,
+  "needs": ["arm"],
+  "desc": "疾刃拆甲支终点:近战挑开甲缝并拆甲。处决是细刺,能穿缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.016, "hits": 1, "mult": 4.6, "gaps": true}
+ },
+ "wind_clear": {
+  "name": "清风",
+  "kind": "area",
+  "range": 3,
+  "radius": 1,
+  "power": 0,
+  "category": "magic",
+  "shape": "square",
+  "wind": true,
+  "push": 1,
+  "cooldown": 1,
+  "desc": "吹散目标周围3×3的毒雾;范围内敌人按原风推击退1格。可打空地"
+ },
+ "light_ray": {
+  "name": "光射",
+  "kind": "ranged",
+  "range": 8,
+  "power": 2,
+  "category": "magic",
+  "need_clear": true,
+  "cooldown": 1,
+  "desc": "远程光射,射程8(八向步数,斜向也是8格),必须四正向或45度斜向直线,中途无墙或单位,不能穿墙角,不能拐弯。可打空地。处决是细光点,能戳缝",
+  "strike_style": "thrust",
+  "execute": {"shape": "thrust", "size": 0.018, "hits": 1, "mult": 3.4, "gaps": true}
+ },
+ "dark_veil": {
+  "name": "暗蔽",
+  "kind": "ranged",
+  "range": 4,
+  "power": 0,
+  "category": "magic",
+  "status": "blind",
+  "cooldown": 1,
+  "desc": "使一名单位致盲1轮:攻击失准(威力减半且无法瞄准处决)。须指定单位,不可打空地。探索中命中敌人后减益先落下,再原地开战。"
+ }
+}

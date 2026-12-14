@@ -1,0 +1,262 @@
+{
+ "_doc": "st1:全部可玩英雄/队友。每级 points_per_level 点属性点。门槛只看已分配点数。节点靠 requires 串成链,没有整支硬锁;高阶门槛更高,混点就难到顶端。不进树的跨职业招:heal、bolt,以及不属于该职业的元素招。",
+ "hero": {
+  "passive": "analyze",
+  "opening": {"power": 1, "speed": 2},
+  "attrs": ["power", "speed", "skill_attr"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "hero_blow",
+    "name": "重击",
+    "nodes": [
+     {"id": "H1", "skill": "throw", "req": {"power": 2}, "requires": []},
+     {"id": "H2", "skill": "head_bash", "req": {"power": 4, "skill_attr": 2}, "requires": ["H1"]},
+     {"id": "H3", "skill": "cleave", "req": {"power": 6, "skill_attr": 4}, "requires": ["H1", "H2"]}
+    ]
+   },
+   {
+    "id": "hero_step",
+    "name": "身法",
+    "nodes": [
+     {"id": "I1", "skill": "dodge_step", "req": {"speed": 2}, "requires": []},
+     {"id": "I2", "skill": "cover_ally", "req": {"speed": 4, "power": 2}, "requires": ["I1"]},
+     {"id": "I3", "skill": "lunge", "req": {"speed": 6, "skill_attr": 3}, "requires": ["I1", "I2"]}
+    ]
+   }
+  ]
+ },
+ "hero_dwarf": {
+  "passive": "sig_compact",
+  "opening": {"power": 2, "speed": 1},
+  "attrs": ["power", "speed", "skill_attr"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "dwarf_shield",
+    "name": "盾",
+    "nodes": [
+     {"id": "D1", "skill": "shield_bash", "req": {"power": 2}, "requires": []},
+     {"id": "D2", "skill": "head_bash", "req": {"power": 4, "skill_attr": 2}, "requires": ["D1"]},
+     {"id": "D3", "skill": "stomp", "req": {"power": 6, "skill_attr": 4}, "requires": ["D1", "D2"]}
+    ]
+   },
+   {
+    "id": "dwarf_pry",
+    "name": "拆甲",
+    "nodes": [
+     {"id": "E1", "skill": "armor_break", "req": {"speed": 2}, "requires": []},
+     {"id": "E2", "skill": "pry_armor", "req": {"speed": 4, "power": 2}, "requires": ["E1"]},
+     {"id": "E3", "skill": "leg_sweep", "req": {"speed": 6, "skill_attr": 3}, "requires": ["E1", "E2"]}
+    ]
+   }
+  ]
+ },
+ "hero_dragon": {
+  "passive": "sig_scale",
+  "opening": {"intel": 2, "spirit": 2, "control": 2},
+  "attrs": ["intel", "spirit", "control"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "dragon_fire",
+    "name": "喷火",
+    "nodes": [
+     {"id": "R1", "skill": "fireball", "req": {"intel": 2}, "requires": []},
+     {"id": "R2", "skill": "blaze", "req": {"intel": 4, "control": 2}, "requires": ["R1"]},
+     {"id": "R3", "skill": "inferno", "req": {"intel": 6, "control": 4}, "requires": ["R1", "R2"]}
+    ]
+   },
+   {
+    "id": "dragon_frost",
+    "name": "霜息",
+    "nodes": [
+     {"id": "Z1", "skill": "frost_lance", "req": {"spirit": 2}, "requires": []},
+     {"id": "Z2", "skill": "freeze", "req": {"spirit": 4, "intel": 2}, "requires": ["Z1"]},
+     {"id": "Z3", "skill": "frost_breath", "req": {"spirit": 6, "control": 3}, "requires": ["Z1", "Z2"]}
+    ]
+   }
+  ]
+ },
+ "ally_tree": {
+  "passive": "sig_sap",
+  "opening": {"intel": 1, "spirit": 3, "control": 2},
+  "attrs": ["intel", "spirit", "control"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "tree_root",
+    "name": "扎根",
+    "nodes": [
+     {"id": "T1", "skill": "sprout", "req": {"intel": 2}, "requires": []},
+     {"id": "T2", "skill": "entangle", "req": {"intel": 4, "control": 2}, "requires": ["T1"]},
+     {"id": "T3", "skill": "anchor", "req": {"intel": 6, "control": 4}, "requires": ["T1", "T2"]}
+    ]
+   },
+   {
+    "id": "tree_tide",
+    "name": "潮汐",
+    "nodes": [
+     {"id": "W1", "skill": "splash", "req": {"spirit": 2}, "requires": []},
+     {"id": "W2", "skill": "tide", "req": {"spirit": 4, "intel": 2}, "requires": ["W1"]},
+     {"id": "W3", "skill": "ward_vitals", "req": {"spirit": 6, "control": 3}, "requires": ["W1", "W2"]}
+    ]
+   }
+  ]
+ },
+ "ally_mage": {
+  "passive": "sig_ash",
+  "opening": {"intel": 3, "spirit": 1, "control": 3},
+  "attrs": ["intel", "spirit", "control"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "mage_burst",
+    "name": "爆发",
+    "nodes": [
+     {"id": "F1", "skill": "fireball", "req": {"intel": 2}, "requires": []},
+     {"id": "F2", "skill": "blaze", "req": {"intel": 4, "control": 2}, "requires": ["F1"]},
+     {"id": "F3", "skill": "inferno", "req": {"intel": 6, "control": 4}, "requires": ["F1", "F2"]}
+    ]
+   },
+   {
+    "id": "mage_field",
+    "name": "控场",
+    "nodes": [
+     {"id": "G1", "skill": "oil_splash", "req": {"spirit": 2}, "requires": []},
+     {"id": "G2", "skill": "fire_floor", "req": {"spirit": 4, "intel": 2}, "requires": ["G1"]},
+     {"id": "G3", "skill": "pyre", "req": {"spirit": 6, "control": 3}, "requires": ["G1", "G2"]}
+    ]
+   }
+  ]
+ },
+ "ally_healer": {
+  "passive": "sig_mercy",
+  "opening": {"intel": 2, "spirit": 4, "control": 1},
+  "attrs": ["intel", "spirit", "control"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "heal_care",
+    "name": "疗愈",
+    "nodes": [
+     {"id": "C1", "skill": "cleanse", "req": {"intel": 2}, "requires": []},
+     {"id": "C2", "skill": "mend", "req": {"intel": 4, "control": 2}, "requires": ["C1"]},
+     {"id": "C3", "skill": "ward_vitals", "req": {"intel": 6, "control": 4}, "requires": ["C1", "C2"]}
+    ]
+   },
+   {
+    "id": "heal_water",
+    "name": "水流",
+    "nodes": [
+     {"id": "P1", "skill": "splash", "req": {"spirit": 2}, "requires": []},
+     {"id": "P2", "skill": "tide", "req": {"spirit": 4, "intel": 2}, "requires": ["P1"]}
+    ]
+   }
+  ]
+ },
+ "ally_monk": {
+  "passive": "sig_grab",
+  "opening": {"power": 2, "speed": 3},
+  "attrs": ["power", "speed", "skill_attr"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "monk_lock",
+    "name": "擒拿",
+    "nodes": [
+     {"id": "O1", "skill": "arm_lock", "req": {"power": 2}, "requires": []},
+     {"id": "O2", "skill": "shield_bash", "req": {"power": 4, "skill_attr": 2}, "requires": ["O1"]},
+     {"id": "O3", "skill": "stomp", "req": {"power": 6, "skill_attr": 4}, "requires": ["O1", "O2"]}
+    ]
+   },
+   {
+    "id": "monk_leg",
+    "name": "腿劲",
+    "nodes": [
+     {"id": "Q1", "skill": "leg_sweep", "req": {"speed": 2}, "requires": []},
+     {"id": "Q2", "skill": "pry_armor", "req": {"speed": 4, "power": 2}, "requires": ["Q1"]},
+     {"id": "Q3", "skill": "lunge", "req": {"speed": 6, "skill_attr": 3}, "requires": ["Q1", "Q2"]}
+    ]
+   }
+  ]
+ },
+ "ally_spark": {
+  "passive": "sig_arc",
+  "opening": {"intel": 2, "spirit": 1, "control": 3},
+  "attrs": ["intel", "spirit", "control"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "spark_bolt",
+    "name": "雷",
+    "nodes": [
+     {"id": "K1", "skill": "spark_field", "req": {"intel": 2}, "requires": []},
+     {"id": "K2", "skill": "thunder_line", "req": {"intel": 4, "control": 2}, "requires": ["K1"]},
+     {"id": "K3", "skill": "tempest", "req": {"intel": 6, "control": 4}, "requires": ["K1", "K2"]}
+    ]
+   },
+   {
+    "id": "spark_throw",
+    "name": "投掷",
+    "nodes": [
+     {"id": "J1", "skill": "weapon_throw", "req": {"spirit": 2}, "requires": []},
+     {"id": "J2", "skill": "gale", "req": {"spirit": 4, "intel": 2}, "requires": ["J1"]},
+     {"id": "J3", "skill": "ward_vitals", "req": {"spirit": 6, "control": 3}, "requires": ["J1", "J2"]}
+    ]
+   }
+  ]
+ },
+ "ally_warden": {
+  "passive": "sig_wall",
+  "opening": {"power": 3, "speed": 1},
+  "attrs": ["power", "speed", "skill_attr"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "warden_shield",
+    "name": "盾阵",
+    "nodes": [
+     {"id": "N1", "skill": "shield_bash", "req": {"power": 2}, "requires": []},
+     {"id": "N2", "skill": "head_bash", "req": {"power": 4, "skill_attr": 2}, "requires": ["N1"]},
+     {"id": "N3", "skill": "stomp", "req": {"power": 6, "skill_attr": 4}, "requires": ["N1", "N2"]}
+    ]
+   },
+   {
+    "id": "warden_hold",
+    "name": "固守",
+    "nodes": [
+     {"id": "M1", "skill": "cover_ally", "req": {"speed": 2}, "requires": []},
+     {"id": "M2", "skill": "patch_gear", "req": {"speed": 4, "power": 2}, "requires": ["M1"]},
+     {"id": "M3", "skill": "pry_armor", "req": {"speed": 6, "skill_attr": 3}, "requires": ["M1", "M2"]}
+    ]
+   }
+  ]
+ },
+ "ally_blade": {
+  "passive": "sig_edge",
+  "opening": {"power": 1, "speed": 3},
+  "attrs": ["power", "speed", "skill_attr"],
+  "points_per_level": 2,
+  "branches": [
+   {
+    "id": "blade_break",
+    "name": "拆甲",
+    "nodes": [
+     {"id": "S1", "skill": "armor_break", "req": {"power": 2}, "requires": []},
+     {"id": "S2", "skill": "lunge", "req": {"power": 3, "skill_attr": 2}, "requires": ["S1"]},
+     {"id": "S3", "skill": "strip", "req": {"power": 5, "skill_attr": 4}, "requires": ["S1", "S2"]}
+    ]
+   },
+   {
+    "id": "blade_speed",
+    "name": "疾步",
+    "nodes": [
+     {"id": "V1", "skill": "leg_sweep", "req": {"speed": 2}, "requires": []},
+     {"id": "V2", "skill": "cleave", "req": {"speed": 4, "power": 2}, "requires": ["V1"]},
+     {"id": "V3", "skill": "twin_slash", "req": {"speed": 6, "skill_attr": 3}, "requires": ["V1", "V2"]}
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "_doc": "层主题。map: 8x8 随机生成参数(各地块出现概率,其余为 floor;出生区保持空地)。groups: 普通战斗敌人组(随机取一组)。bosses: Boss 池。boss_adds: Boss 战随从。drops.equip: Boss 掉落的装备池。 elites: 精英战敌人组(掉遗物)。 floor 由 run.json floors 决定。",
+ "outskirts": {
+  "name": "郊外",
+  "map": {
+   "w": 8,
+   "h": 8,
+   "p": {
+    "dirt": 0.12,
+    "wall": 0.14,
+    "stone": 0.03
+   }
+  },
+  "groups": [
+   [
+    "thug"
+   ],
+   [
+    "thug",
+    "thug"
+   ],
+   [
+    "thug",
+    "slime"
+   ],
+   [
+    "archer"
+   ]
+  ],
+  "bosses": [
+   "brigand"
+  ],
+  "boss_adds": [
+   "thug"
+  ],
+  "drops": {
+   "equip": [
+    "leather",
+    "robe",
+    "copper_dagger"
+   ]
+  },
+  "elites": [
+   [
+    "thug",
+    "archer"
+   ],
+   [
+    "thug",
+    "thug"
+   ]
+  ]
+ },
+ "ruins": {
+  "name": "废墟",
+  "map": {
+   "w": 8,
+   "h": 8,
+   "p": {
+    "wall": 0.1,
+    "stone": 0.03,
+    "dirt": 0.1,
+    "puddle": 0.05,
+    "grass": 0.06
+   }
+  },
+  "groups": [
+   [
+    "dwarf",
+    "slime"
+   ],
+   [
+    "ghost",
+    "slime"
+   ],
+   [
+    "dwarf",
+    "ghost"
+   ],
+   [
+    "slime",
+    "mage"
+   ],
+   [
+    "crystal",
+    "mage"
+   ],
+   [
+    "salamander",
+    "slime"
+   ],
+   [
+    "mail_guard",
+    "slime"
+   ]
+  ],
+  "bosses": [
+   "golem"
+  ],
+  "boss_adds": [
+   "slime"
+  ],
+  "drops": {
+   "equip": [
+    "iron",
+    "shield",
+    "oiled",
+    "copper_dagger",
+    "silk_mail",
+    "gorget"
+   ]
+  },
+  "elites": [
+   [
+    "dwarf",
+    "dwarf"
+   ],
+   [
+    "giant",
+    "ghost"
+   ],
+   [
+    "crystal",
+    "crystal"
+   ],
+   [
+    "salamander",
+    "mage"
+   ]
+  ]
+ },
+ "wetland": {
+  "name": "湿地",
+  "map": {
+   "w": 8,
+   "h": 8,
+   "p": {
+    "puddle": 0.16,
+    "mud": 0.1,
+    "grass": 0.12,
+    "wall": 0.04
+   }
+  },
+  "groups": [
+   [
+    "slime",
+    "tree"
+   ],
+   [
+    "tree",
+    "stormcaller"
+   ],
+   [
+    "ghost",
+    "tree"
+   ],
+   [
+    "slime",
+    "slime"
+   ],
+   [
+    "mossback",
+    "slime"
+   ],
+   [
+    "mossback",
+    "ghost"
+   ]
+  ],
+  "bosses": [
+   "bogking"
+  ],
+  "boss_adds": [
+   "stormcaller"
+  ],
+  "drops": {
+   "equip": [
+    "bark_shield",
+    "charm_boots",
+    "leather",
+    "wet_cloak",
+    "rubber_cloak",
+    "holy_robe"
+   ]
+  },
+  "elites": [
+   [
+    "giant",
+    "tree"
+   ],
+   [
+    "tree",
+    "tree",
+    "slime"
+   ],
+   [
+    "mossback",
+    "tree"
+   ]
+  ]
+ },
+ "battlefield": {
+  "name": "古战场",
+  "map": {
+   "w": 8,
+   "h": 8,
+   "p": {
+    "wall": 0.08,
+    "stone": 0.06,
+    "dirt": 0.14,
+    "grass": 0.04
+   }
+  },
+  "groups": [
+   [
+    "dullahan",
+    "archer"
+   ],
+   [
+    "mantis",
+    "archer"
+   ],
+   [
+    "dullahan",
+    "mantis"
+   ],
+   [
+    "mantis",
+    "mantis"
+   ],
+   [
+    "harpy",
+    "archer"
+   ],
+   [
+    "salamander",
+    "harpy"
+   ]
+  ],
+  "elites": [
+   [
+    "dullahan",
+    "dullahan",
+    "archer"
+   ],
+   [
+    "mantis",
+    "mantis",
+    "archer"
+   ],
+   [
+    "harpy",
+    "dullahan"
+   ]
+  ],
+  "bosses": [
+   "general",
+   "mantis_queen"
+  ],
+  "boss_adds": [
+   "archer"
+  ],
+  "drops": {
+   "equip": [
+    "gauntlets",
+    "greaves",
+    "gorget",
+    "tower_shield",
+    "rapier",
+    "firebrand"
+   ]
+  }
+ },
+ "tundra": {
+  "name": "冰原",
+  "map": {
+   "w": 8,
+   "h": 8,
+   "p": {
+    "snow": 0.16,
+    "ice": 0.1,
+    "puddle": 0.06,
+    "stone": 0.05
+   }
+  },
+  "groups": [
+   [
+    "wolf",
+    "wolf"
+   ],
+   [
+    "wolf",
+    "icemage"
+   ],
+   [
+    "ghost",
+    "icemage"
+   ],
+   [
+    "wolf",
+    "ghost"
+   ],
+   [
+    "wisp",
+    "wolf"
+   ],
+   [
+    "wisp",
+    "icemage"
+   ]
+  ],
+  "elites": [
+   [
+    "wolf",
+    "wolf",
+    "icemage"
+   ],
+   [
+    "giant",
+    "wolf"
+   ],
+   [
+    "wisp",
+    "wisp"
+   ]
+  ],
+  "bosses": [
+   "troll",
+   "witch"
+  ],
+  "boss_adds": [
+   "wolf"
+  ],
+  "drops": {
+   "equip": [
+    "holy_robe",
+    "cloak",
+    "gorget",
+    "storm_rod",
+    "blessed_staff",
+    "rubber_cloak"
+   ]
+  }
+ }
+}

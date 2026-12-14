@@ -1,0 +1,188 @@
+{
+ "_doc": "全局数值。改数值只改这里。version:试装版本字符串,开局页会写出来。",
+ "version": "dent-tell",
+ "difficulty": "normal",
+ "physics": {
+  "min_speed": 1,
+  "knock_max": 3,
+  "collide_base": 1,
+  "collide_per_cell": 1,
+  "ice_slide": 2,
+  "run_bonus_per_cell": 0,
+  "_doc": "助跑:物理近战技能可先直线助跑(格数<=移动力,算作移动),速度=min_speed+助跑格数,威力+run_bonus_per_cell/格。冲量=攻击者总重*速度,击退格数=冲量/目标总重。 遗物 run_bonus 为我方每格助跑额外威力。",
+  "collide_max": 3
+ },
+ "status_rounds": {
+  "wet": 2,
+  "burning": 1,
+  "exposed": 1,
+  "shocked": 1,
+  "rooted": 1,
+  "anchored": 1,
+  "frozen": 1,
+  "chilled": 2,
+  "rubble": 99,
+  "bind_head": 1,
+  "bind_arm": 1,
+  "bind_leg": 1,
+  "blind": 1,
+  "opened": 1,
+  "guard_stance": 0,
+  "ward_vitals": 0,
+  "covering": 0,
+  "dodge_next": 0,
+  "riposte": 2
+ },
+ "defense": {
+  "_doc": "防御招数值。guard_mult=格挡架势正面物理倍率;patch_rounds=加固持续回合(技能可覆盖)。status_rounds 0=本回合:玩家放到敌方阶段结束,敌人放到下一回合我方阶段结束。",
+  "guard_mult": 0.5
+ },
+ "opened_armor_mult": 0.5,
+ "fire": {
+  "tile_rounds": 2,
+  "burn_damage": 2,
+  "burnt_to": "floor",
+  "floor_rounds": 1,
+  "fuel_extra": 1,
+  "_doc": "tile_rounds:反应点燃(草等)的默认持续。floor_rounds:高阶火在非水地形留下的火焰地板回合。fuel_extra:可燃物(草/木,flammable)额外回合。burn_damage:燃烧状态或站在火上,回合结束结算(再经火反应倍率)。水/湿身灭火灭燃。冰融化后的水洼算水,不留火。"
+ },
+ "poison": {
+  "_doc": "毒沼:中毒记在队员身上,每回合结束扣 chip,不低于 1。进营地才消,不按状态回合掉。",
+  "chip": 1
+ },
+ "wound": {
+  "threshold": 2,
+  "cap_loss": 3,
+  "requires_exposed": true,
+  "exposed_armor_mult": 0.5
+ },
+ "feedback": {
+  "hitstop_ms": 70,
+  "shake_px": 5,
+  "anim_ms": 140
+ },
+ "verdict": {
+  "great": 1.5,
+  "weak": 0.75
+ },
+ "status_flags": {
+  "_doc": "标签/状态的规则含义",
+  "no_move": [
+   "rooted",
+   "anchored",
+   "frozen"
+  ],
+  "no_knock": [
+   "anchored",
+   "ethereal"
+  ],
+  "no_act": [
+   "frozen"
+  ],
+  "no_evade": [
+   "bind_leg",
+   "rooted",
+   "anchored",
+   "frozen"
+  ]
+ },
+ "move_floor": 1,
+ "retreat": {
+  "_doc": "ai_flags.retreat: 回合开始敌人在此距离内则后撤 steps 格",
+  "trigger_dist": 1,
+  "steps": 1
+ },
+ "weight_move": {
+  "_doc": "总重 <= max 时的基础移动格数(再加种族 move_mod、残疾、状态修正)",
+  "steps": [
+   [
+    90,
+    3
+   ],
+   [
+    140,
+    2
+   ],
+   [
+    100000,
+    1
+   ]
+  ]
+ },
+ "status_stats": {
+  "_doc": "状态对属性的修正",
+  "chilled": {
+   "move": -1
+  },
+  "bind_leg": {
+   "move": -1
+  }
+ },
+ "temp": {
+  "_doc": "体温:火 +、冰 -(见 reactions temp)。达到阈值触发状态并归零,而不是每次命中都触发。水使高体温归零。 每回合结束向 0 回归 decay。",
+  "limits": [
+   [
+    2,
+    "burning"
+   ],
+   [
+    -2,
+    "frozen"
+   ]
+  ],
+  "decay": 1
+ },
+ "focus": {
+  "_doc": "专注:单次伤害>=min_dmg 时 -loss;每回合结束 +regen;为 0 时不能用 category=magic/counter 的技能。spirit_resist:精神每满这么多点,挨打的专注损失 -1(施法稳定/抗打断;不会低于 0)",
+  "loss": 1,
+  "regen": 1,
+  "min_dmg": 3,
+  "spirit_resist": 3
+ },
+ "frozen": {
+  "_doc": "冻结中被物理打击/碰撞:碎冰,额外伤害并必定重伤",
+  "shatter_bonus": 5
+ },
+ "bind": {
+  "_doc": "部位失能(受伤导致的暂时失能,不是封印;代码键名沿用 bind,敌我对等)。status: 部位->状态名。default_needs: 技能按 category 默认需要的部位(技能 needs 可覆盖)。run_needs: 助跑需要的部位。melee_binds: 近战瞄准部位命中即失能该部位;远程只造成伤害。部位被失能时,需要该部位的技能不可用。",
+  "status": {
+   "head": "bind_head",
+   "arm": "bind_arm",
+   "leg": "bind_leg"
+  },
+  "default_needs": {
+   "magic": [
+    "head"
+   ],
+   "counter": [
+    "head"
+   ],
+   "physical": [
+    "arm"
+   ]
+  },
+  "run_needs": "leg",
+  "melee_binds": true
+ },
+ "cripple": {
+  "_doc": "裸露或无甲的头/手/脚被有效命中后暂时致残。rounds=打中时徽章上的数字,每回合结束减1,减完消退。不是技能栏封印,也不写进 disabled。头:下一次魔法或反击出手失败并立刻消退。手:物理近战威力减半(至少1)。脚:不能助跑、不能冲刺,贴身仍可打。",
+  "rounds": 2
+ },
+ "vitals": {
+  "_doc": "瞄准躯干且躯干无护甲覆盖=要害。mult 伤害倍率;execute_below 残血比例以下要害直接处决;armor_break 物理重伤可打掉覆盖该部位的护甲。",
+  "mult": 2.5,
+  "execute_below": 0.3,
+  "armor_break": true
+ },
+ "cleanse": [
+  "bind_head",
+  "bind_arm",
+  "bind_leg",
+  "rooted",
+  "burning",
+  "shocked",
+  "chilled",
+  "frozen",
+  "blind"
+ ]
+}

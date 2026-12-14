@@ -1,0 +1,118 @@
+{
+ "_doc": "关卡。map 字符见 tiles.json;player_pos 玩家出生点;units: tpl=units.json 模板。default=默认关卡,player=默认角色。",
+ "default": "ruins",
+ "player": "hero",
+ "chars": [
+  "hero",
+  "hero_dwarf",
+  "hero_dragon"
+ ],
+ "plain": {
+  "name": "草原",
+  "map": [
+   "..\"\"..#.",
+   ".\"\"\"....",
+   "..\"..~~.",
+   "#....~..",
+   "........",
+   "..~~...#",
+   ".......#",
+   "X......."
+  ],
+  "player_pos": [
+   3,
+   7
+  ],
+  "units": [
+   {
+    "tpl": "giant",
+    "pos": [
+     6,
+     1
+    ]
+   },
+   {
+    "tpl": "tree",
+    "pos": [
+     2,
+     1
+    ]
+   },
+   {
+    "tpl": "mage",
+    "pos": [
+     7,
+     0
+    ]
+   }
+  ]
+ },
+ "ruins": {
+  "name": "废墟",
+  "map": [
+   "..#...~.",
+   ".:..\"\"..",
+   "..~..#..",
+   "#...:...",
+   "..\"\"..~~",
+   ".:...#..",
+   "..~.....",
+   "X......#"
+  ],
+  "player_pos": [
+   4,
+   7
+  ],
+  "units": [
+   {
+    "tpl": "dwarf",
+    "pos": [
+     1,
+     2
+    ]
+   },
+   {
+    "tpl": "slime",
+    "pos": [
+     5,
+     1
+    ]
+   },
+   {
+    "tpl": "ghost",
+    "pos": [
+     7,
+     0
+    ]
+   },
+   {
+    "tpl": "mage",
+    "pos": [
+     6,
+     3
+    ]
+   },
+   {
+    "tpl": "copper_sentry",
+    "pos": [
+     0,
+     6
+    ]
+   },
+   {
+    "tpl": "rubber_sentry",
+    "pos": [
+     4,
+     6
+    ]
+   },
+   {
+    "tpl": "shell_sentry",
+    "pos": [
+     0,
+     5
+    ]
+   }
+  ]
+ }
+}

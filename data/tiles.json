@@ -1,0 +1,98 @@
+{
+ "_doc": "地块。ch=地图字符。move_cost=进入耗费移动力(默认1)。label=格上小字。grants=站在上面的单位获得的标签(参与反应)。地块类型的转化(into)写在 reactions.json 的 tile 规则里。 slippery: 被击退滑过时额外滑 physics.ice_slide 格。",
+ "floor": {
+  "ch": ".",
+  "name": "空地",
+  "tags": [],
+  "color": "#3a3a40"
+ },
+ "wall": {
+  "ch": "#",
+  "name": "土墙",
+  "tags": [
+   "wall",
+   "solid",
+   "breakable"
+  ],
+  "color": "#8a6a48",
+  "label": "土墙"
+ },
+ "stone": {
+  "ch": "X",
+  "name": "石墙",
+  "tags": [
+   "wall",
+   "solid"
+  ],
+  "color": "#6a6a72",
+  "label": "石墙"
+ },
+ "dirt": {
+  "ch": ":",
+  "name": "土",
+  "tags": [
+   "dirt"
+  ],
+  "color": "#5a4a3a",
+  "label": "土"
+ },
+ "mud": {
+  "ch": ",",
+  "name": "泥",
+  "tags": [
+   "mud",
+   "wet"
+  ],
+  "color": "#4a3a2a",
+  "label": "泥",
+  "move_cost": 2
+ },
+ "grass": {
+  "ch": "\"",
+  "name": "草",
+  "tags": [
+   "flammable"
+  ],
+  "color": "#3f6b35",
+  "fuel": 1
+ },
+ "wood": {
+  "ch": "T",
+  "name": "木",
+  "tags": [
+   "flammable"
+  ],
+  "color": "#6a4a28",
+  "label": "木",
+  "fuel": 2
+ },
+ "puddle": {
+  "ch": "~",
+  "name": "水洼",
+  "tags": [
+   "wet",
+   "puddle"
+  ],
+  "color": "#2f5a8a"
+ },
+ "ice": {
+  "ch": "=",
+  "name": "冰",
+  "tags": [
+   "ice",
+   "slippery"
+  ],
+  "color": "#8fc4dc",
+  "label": "冰"
+ },
+ "snow": {
+  "ch": "*",
+  "name": "雪地",
+  "tags": [
+   "snow"
+  ],
+  "color": "#c8d2dc",
+  "label": "雪",
+  "move_cost": 2
+ }
+}

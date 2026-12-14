@@ -1,0 +1,31 @@
+{
+ "_doc": "起始角色解锁。start: 开局页可直接点的试装职业(st1 全部可玩英雄/队友)。on_clear 仍写入进度,开局页不再用它上锁。进度保存在 user://progress.json。",
+ "start": [
+  "hero",
+  "hero_dwarf",
+  "hero_dragon",
+  "ally_tree",
+  "ally_mage",
+  "ally_healer",
+  "ally_monk",
+  "ally_spark",
+  "ally_warden",
+  "ally_blade"
+ ],
+ "on_clear": {
+  "any": [
+   "hero_dwarf",
+   "ally_monk"
+  ],
+  "wetland": [
+   "hero_dragon"
+  ],
+  "ruins": [
+   "ally_spark"
+  ],
+  "battlefield": [
+   "ally_warden",
+   "ally_blade"
+  ]
+ }
+}

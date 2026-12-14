@@ -1,0 +1,227 @@
+{
+  "_doc": "第1层郊外=朴素开局(每角色1-2招,治疗师例外:弱光弹+掩护+治愈)。本属性基础元素招开局就可学可用(native_element,不受 element_skills 层门)。元素地形从第2层起(flags.elements)。他人基础元素招/高阶/镶嵌/三维从第3层起。",
+  "early_battles": 3,
+  "starters": {
+    "_doc": "一局里开局技能(杀戮尖塔式):一攻一防。analyze 是被动不占按钮。其余靠升级/商店/节点拿到。沙盒仍读 units.json 全套。",
+    "hero": [
+      "strike",
+      "guard_stance",
+      "analyze"
+    ],
+    "hero_dwarf": [
+      "strike",
+      "patch_gear",
+      "analyze"
+    ],
+    "hero_dragon": [
+      "flame",
+      "ward_vitals",
+      "analyze"
+    ],
+    "ally_tree": [
+      "lash",
+      "cover_ally",
+      "analyze"
+    ],
+    "ally_mage": [
+      "flame",
+      "ward_vitals",
+      "analyze"
+    ],
+    "ally_healer": [
+      "light_bolt",
+      "cover_ally",
+      "heal",
+      "analyze"
+    ],
+    "ally_monk": [
+      "strike",
+      "dodge_step",
+      "analyze"
+    ],
+    "ally_spark": [
+      "bolt",
+      "dodge_step",
+      "analyze"
+    ],
+    "ally_warden": [
+      "strike",
+      "guard_stance",
+      "analyze"
+    ],
+    "ally_blade": [
+      "strike",
+      "dodge_step",
+      "analyze"
+    ]
+  },
+  "early": {
+    "skills": [
+      "strike"
+    ],
+    "foes": [
+      "thug"
+    ],
+    "tiles": {
+      "dirt": 0.1,
+      "wall": 0.14
+    },
+    "tattered": true
+  },
+  "elite_tiles": {
+    "_doc": "一层精英战用地形:水洼导电、草/木易燃。普战仍用 early.tiles 压扁。",
+    "dirt": 0.08,
+    "wall": 0.1,
+    "grass": 0.14,
+    "puddle": 0.12,
+    "wood": 0.05
+  },
+  "first_elite": {
+    "foes": [
+      "thug",
+      "archer"
+    ]
+  },
+  "floor1_foes": [
+    "thug",
+    "archer",
+    "slime"
+  ],
+  "light_gear": [
+    "leather",
+    "robe",
+    "holy_robe",
+    "wet_cloak"
+  ],
+  "element_skills": [
+    "bolt",
+    "splash",
+    "flame",
+    "wind"
+  ],
+  "learn_early": [
+    "throw",
+    "light_bolt",
+    "heal",
+    "cleave",
+    "head_bash",
+    "lunge",
+    "stomp",
+    "shield_bash",
+    "lash",
+    "guard",
+    "guard_stance",
+    "ward_vitals",
+    "cover_ally",
+    "patch_gear",
+    "dodge_step",
+    "shoot"
+  ],
+  "high_skills": [
+    "fireball",
+    "cinder",
+    "blaze",
+    "inferno",
+    "freeze",
+    "earthwall",
+    "gale",
+    "tempest",
+    "thunder_line",
+    "tide",
+    "ice_spear",
+    "frost_breath",
+    "shock_field",
+    "stone_spike",
+    "quake",
+    "sprout",
+    "cleanse",
+    "mend",
+    "dark_bolt"
+  ],
+  "simple_relics": [
+    "anvil",
+    "feather",
+    "kettle",
+    "cushion",
+    "ram",
+    "flint",
+    "nest",
+    "mudboots",
+    "leaf",
+    "bandage",
+    "silent_bell",
+    "greedy_purse",
+    "mend_ring",
+    "breaker",
+    "drum",
+    "fang",
+    "full_key",
+    "lucky_plate",
+    "noose",
+    "reed_charm",
+    "root_tea",
+    "storm_cup",
+    "wet_bolt",
+    "dry_fuse",
+    "cinder_path",
+    "frost",
+    "snow_shoes",
+    "soft_sling",
+    "spark_seed",
+    "ice_lens",
+    "ash_ring",
+    "raincloud",
+    "last_ward",
+    "volt_core"
+  ],
+  "flags": {
+    "bag": {
+      "after_battles": 2
+    },
+    "detail": {
+      "floor": 3
+    },
+    "triads": {
+      "floor": 3
+    },
+    "sockets": {
+      "floor": 3
+    },
+    "elements": {
+      "floor": 2
+    },
+    "element_skills": {
+      "floor": 3
+    },
+    "high_skills": {
+      "floor": 3
+    },
+    "complex_relics": {
+      "floor": 3
+    },
+    "scrolls": {
+      "floor": 3
+    }
+  },
+  "native_element": {
+    "_doc": "本属性基础元素招:该角色开局就可学可用,不受 element_skills 层门。",
+    "ally_spark": ["bolt"],
+    "ally_mage": ["flame"],
+    "hero_dragon": ["flame"],
+    "ally_tree": ["splash"],
+    "ally_healer": ["splash"]
+  },
+  "starter_role": {
+    "_doc": "可招募角色开局攻击招定位。ranged=远程/元素(射程>=3,不能是重击);melee=近战。",
+    "hero": "melee",
+    "hero_dwarf": "melee",
+    "hero_dragon": "ranged",
+    "ally_tree": "melee",
+    "ally_mage": "ranged",
+    "ally_healer": "ranged",
+    "ally_monk": "melee",
+    "ally_spark": "ranged",
+    "ally_warden": "melee",
+    "ally_blade": "melee"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_doc": "部位。dmg_mult=部位伤害倍率;disable=残疾后对属性的修正(加到单位属性上;手残→技巧-1,头残→操控-1,瞄准更难)。",
+  "order": ["head", "torso", "arm", "leg"],
+  "head":  { "name": "头",   "dmg_mult": 1.5, "disable": { "power": -1, "control": -1 } },
+  "torso": { "name": "躯干", "dmg_mult": 1.0, "disable": {} },
+  "arm":   { "name": "手",    "dmg_mult": 0.8, "disable": { "power": -1, "skill": -1 } },
+  "leg":   { "name": "脚",    "dmg_mult": 0.8, "disable": { "move": -1 } }
+}

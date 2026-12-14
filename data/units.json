@@ -1,0 +1,1140 @@
+{
+ "hero": {
+  "name": "转生者",
+  "team": "player",
+  "race": "human",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance",
+   "bolt",
+   "splash",
+   "flame",
+   "wind",
+   "analyze"
+  ],
+  "hp": 24,
+  "recruit": true,
+  "price": 0,
+  "tags": [
+   "hybrid"
+  ],
+  "stats": {
+   "skill": 2,
+   "control": 2,
+   "intellect": 2,
+   "spirit": 2
+  }
+ },
+ "giant": {
+  "name": "巨人兵",
+  "team": "enemy",
+  "race": "giant",
+  "equip": [
+   "plate",
+   "helm"
+  ],
+  "skills": [
+   "strike",
+   "quake",
+   "ward_vitals"
+  ],
+  "ai": "melee",
+  "xp": 8,
+  "stats": {
+   "skill": 1,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 2
+  }
+ },
+ "tree": {
+  "name": "树精",
+  "team": "enemy",
+  "race": "treant",
+  "equip": [
+   "bark"
+  ],
+  "skills": [
+   "entangle",
+   "lash",
+   "cover_ally",
+   "anchor"
+  ],
+  "ai": "melee",
+  "xp": 5,
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "mage": {
+  "name": "火术士",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "robe"
+  ],
+  "skills": [
+   "fireball",
+   "ward_vitals"
+  ],
+  "ai": "caster",
+  "ai_flags": {
+   "retreat": true
+  },
+  "hp": 14,
+  "xp": 5,
+  "stats": {
+   "skill": 0,
+   "control": 1,
+   "intellect": 2,
+   "spirit": 1
+  }
+ },
+ "hero_dwarf": {
+  "name": "矮人",
+  "team": "player",
+  "race": "dwarf",
+  "equip": [
+   "oiled",
+   "shield"
+  ],
+  "skills": [
+   "strike",
+   "patch_gear",
+   "throw",
+   "raise",
+   "earthwall",
+   "bolt",
+   "flame",
+   "analyze"
+  ],
+  "hp": 28,
+  "recruit": true,
+  "price": 0,
+  "tags": [
+   "earth",
+   "physical"
+  ],
+  "stats": {
+   "skill": 2,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 3
+  }
+ },
+ "hero_dragon": {
+  "name": "龙人",
+  "team": "player",
+  "race": "dragonkin",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "flame",
+   "ward_vitals",
+   "freeze",
+   "wind",
+   "bolt",
+   "throw",
+   "analyze"
+  ],
+  "hp": 20,
+  "recruit": true,
+  "price": 0,
+  "tags": [
+   "fire",
+   "ice"
+  ],
+  "stats": {
+   "skill": 1,
+   "control": 2,
+   "intellect": 2,
+   "spirit": 2
+  }
+ },
+ "slime": {
+  "name": "史莱姆",
+  "team": "enemy",
+  "race": "slime",
+  "equip": [],
+  "skills": [
+   "strike"
+  ],
+  "ai": "melee",
+  "xp": 4,
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "slime_small": {
+  "name": "小史莱姆",
+  "team": "enemy",
+  "race": "slime_small",
+  "equip": [],
+  "skills": [
+   "strike"
+  ],
+  "ai": "melee",
+  "xp": 2,
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 0
+  }
+ },
+ "thug": {
+  "name": "无赖",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "robe"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance"
+  ],
+  "ai": "melee",
+  "hp": 14,
+  "xp": 4,
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "mail_guard": {
+  "name": "叠甲卫",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "oiled",
+   "plate"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance"
+  ],
+  "ai": "melee",
+  "hp": 22,
+  "xp": 7,
+  "short": "叠甲",
+  "stats": {
+   "skill": 1,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "brigand": {
+  "name": "无赖头目",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance",
+   "head_bash"
+  ],
+  "ai": "melee",
+  "hp": 28,
+  "xp": 14,
+  "boss": true,
+  "juvenile": "brigand_juv",
+  "short": "头目",
+  "stats": {
+   "skill": 1,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "brigand_juv": {
+  "name": "小无赖",
+  "team": "player",
+  "race": "human",
+  "equip": [],
+  "skills": [
+   "strike"
+  ],
+  "pet": true,
+  "hp": 10,
+  "short": "小赖",
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "ghost": {
+  "name": "幽灵",
+  "team": "enemy",
+  "race": "ghost",
+  "equip": [],
+  "skills": [
+   "freeze"
+  ],
+  "ai": "caster",
+  "xp": 5,
+  "stats": {
+   "skill": 0,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 1
+  }
+ },
+ "dwarf": {
+  "name": "矮人卫士",
+  "team": "enemy",
+  "race": "dwarf",
+  "equip": [
+   "iron",
+   "shield"
+  ],
+  "skills": [
+   "strike",
+   "patch_gear",
+   "throw"
+  ],
+  "ai": "melee",
+  "hp": 20,
+  "xp": 6,
+  "stats": {
+   "skill": 1,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 2
+  }
+ },
+ "_doc": "单位模板(含玩家角色预设 team=player,生成时 id 固定为 hero)。hp 覆盖种族 HP。ai_flags.retreat: 被贴身后撤。 xp: 被击杀时提供的经验。recruit: 可作为招募候选。juvenile: 蛋孵化出的幼体模板。 companion: 可作为开局随行者。 companion: 可作为开局随行者。",
+ "ally_tree": {
+  "name": "树精灵",
+  "team": "player",
+  "race": "treant",
+  "equip": [
+   "bark"
+  ],
+  "skills": [
+   "lash",
+   "cover_ally",
+   "entangle",
+   "splash",
+   "sprout",
+   "analyze"
+  ],
+  "hp": 18,
+  "recruit": true,
+  "price": 0,
+  "companion": true,
+  "tags": [
+   "water",
+   "bind"
+  ],
+  "stats": {
+   "skill": 0,
+   "control": 2,
+   "intellect": 1,
+   "spirit": 3
+  }
+ },
+ "ally_mage": {
+  "name": "火术士",
+  "team": "player",
+  "race": "human",
+  "equip": [
+   "robe"
+  ],
+  "skills": [
+   "strike",
+   "flame",
+   "ward_vitals",
+   "fireball",
+   "blaze",
+   "analyze"
+  ],
+  "hp": 16,
+  "recruit": true,
+  "price": 0,
+  "companion": true,
+  "tags": [
+   "fire"
+  ],
+  "stats": {
+   "skill": 0,
+   "control": 3,
+   "intellect": 3,
+   "spirit": 1
+  }
+ },
+ "golem": {
+  "name": "石像魔像",
+  "team": "enemy",
+  "race": "golem",
+  "equip": [
+   "stone_face"
+  ],
+  "skills": [
+   "strike",
+   "patch_gear",
+   "quake"
+  ],
+  "ai": "melee",
+  "xp": 20,
+  "boss": true,
+  "juvenile": "golem_juv",
+  "short": "魔像",
+  "stats": {
+   "skill": 2,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "bogking": {
+  "name": "沼泽蟾王",
+  "team": "enemy",
+  "race": "bogking",
+  "equip": [],
+  "skills": [
+   "strike",
+   "mudwave"
+  ],
+  "ai": "melee",
+  "xp": 20,
+  "boss": true,
+  "juvenile": "bogking_juv",
+  "short": "蟾王",
+  "stats": {
+   "skill": 2,
+   "control": 2,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "golem_juv": {
+  "name": "小魔像",
+  "team": "player",
+  "race": "golem_juv",
+  "equip": [
+   "bark_shield"
+  ],
+  "skills": [
+   "strike",
+   "patch_gear",
+   "quake"
+  ],
+  "pet": true,
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "bogking_juv": {
+  "name": "小蟾",
+  "team": "player",
+  "race": "bogking_juv",
+  "equip": [],
+  "skills": [
+   "strike",
+   "mudwave",
+   "splash"
+  ],
+  "pet": true,
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "ally_healer": {
+  "name": "治疗师",
+  "team": "player",
+  "race": "human",
+  "equip": [
+   "holy_robe"
+  ],
+  "skills": [
+   "heal",
+   "cover_ally",
+   "light_bolt",
+   "cleanse",
+   "mend",
+   "strike",
+   "analyze"
+  ],
+  "hp": 18,
+  "recruit": true,
+  "companion": false,
+  "price": 0,
+  "tags": [
+   "heal"
+  ],
+  "stats": {
+   "skill": 0,
+   "control": 1,
+   "intellect": 2,
+   "spirit": 4
+  }
+ },
+ "ally_monk": {
+  "name": "擒拿武者",
+  "team": "player",
+  "race": "beastkin",
+  "equip": [
+   "leather",
+   "shield"
+  ],
+  "skills": [
+   "strike",
+   "dodge_step",
+   "head_bash",
+   "arm_lock",
+   "leg_sweep",
+   "armor_break",
+   "analyze"
+  ],
+  "hp": 28,
+  "recruit": true,
+  "companion": true,
+  "price": 0,
+  "tags": [
+   "bind",
+   "physical"
+  ],
+  "stats": {
+   "skill": 3,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 2
+  }
+ },
+ "dullahan": {
+  "name": "无头骑士",
+  "team": "enemy",
+  "race": "dullahan",
+  "equip": [
+   "plate"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance",
+   "dark_bolt"
+  ],
+  "ai": "melee",
+  "xp": 7,
+  "short": "骑士",
+  "elite": true,
+  "stats": {
+   "skill": 2,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "mantis": {
+  "name": "螳螂剑士",
+  "team": "enemy",
+  "race": "mantid",
+  "equip": [
+   "chitin"
+  ],
+  "skills": [
+   "twin_slash",
+   "dodge_step"
+  ],
+  "ai": "melee",
+  "xp": 6,
+  "short": "螳螂",
+  "elite": true,
+  "stats": {
+   "skill": 2,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "archer": {
+  "name": "弓手",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "shoot",
+   "dodge_step"
+  ],
+  "ai": "caster",
+  "ai_flags": {
+   "retreat": true
+  },
+  "hp": 14,
+  "xp": 5,
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "wolf": {
+  "name": "霜狼",
+  "team": "enemy",
+  "race": "wolf",
+  "equip": [],
+  "skills": [
+   "bite",
+   "dodge_step"
+  ],
+  "ai": "melee",
+  "xp": 5,
+  "elite": true,
+  "stats": {
+   "skill": 1,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "icemage": {
+  "name": "冰术士",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "robe"
+  ],
+  "skills": [
+   "splash",
+   "ward_vitals",
+   "freeze"
+  ],
+  "ai": "caster",
+  "ai_flags": {
+   "retreat": true
+  },
+  "hp": 14,
+  "xp": 5,
+  "short": "冰术",
+  "stats": {
+   "skill": 1,
+   "control": 2,
+   "intellect": 2,
+   "spirit": 1
+  }
+ },
+ "stormcaller": {
+  "name": "雷术士",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "robe"
+  ],
+  "skills": [
+   "bolt",
+   "ward_vitals"
+  ],
+  "ai": "caster",
+  "ai_flags": {
+   "retreat": true
+  },
+  "hp": 14,
+  "xp": 5,
+  "short": "雷术",
+  "stats": {
+   "skill": 1,
+   "control": 2,
+   "intellect": 2,
+   "spirit": 1
+  }
+ },
+ "general": {
+  "name": "无头将军",
+  "team": "enemy",
+  "race": "general",
+  "equip": [
+   "general_plate"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance",
+   "sweep"
+  ],
+  "ai": "melee",
+  "xp": 26,
+  "boss": true,
+  "juvenile": "general_juv",
+  "short": "将军",
+  "stats": {
+   "skill": 3,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "mantis_queen": {
+  "name": "螳螂女王",
+  "team": "enemy",
+  "race": "mantis_queen",
+  "equip": [
+   "chitin"
+  ],
+  "skills": [
+   "twin_slash",
+   "dodge_step",
+   "leg_sweep"
+  ],
+  "ai": "melee",
+  "xp": 26,
+  "boss": true,
+  "juvenile": "mantis_juv",
+  "short": "螳后",
+  "stats": {
+   "skill": 3,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "troll": {
+  "name": "霜巨魔",
+  "team": "enemy",
+  "race": "troll",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "ward_vitals",
+   "frost_breath"
+  ],
+  "ai": "melee",
+  "xp": 26,
+  "boss": true,
+  "juvenile": "troll_juv",
+  "short": "巨魔",
+  "stats": {
+   "skill": 2,
+   "control": 2,
+   "intellect": 1,
+   "spirit": 3
+  }
+ },
+ "witch": {
+  "name": "冰镜女巫",
+  "team": "enemy",
+  "race": "witch",
+  "equip": [
+   "robe"
+  ],
+  "skills": [
+   "freeze",
+   "ward_vitals",
+   "splash",
+   "frost_breath"
+  ],
+  "ai": "caster",
+  "ai_flags": {
+   "retreat": true
+  },
+  "xp": 26,
+  "boss": true,
+  "juvenile": "witch_juv",
+  "short": "女巫",
+  "stats": {
+   "skill": 1,
+   "control": 3,
+   "intellect": 3,
+   "spirit": 2
+  }
+ },
+ "general_juv": {
+  "name": "小将军",
+  "team": "player",
+  "race": "general_juv",
+  "equip": [
+   "gauntlets"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance",
+   "sweep"
+  ],
+  "pet": true,
+  "short": "小将",
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "mantis_juv": {
+  "name": "小螳螂",
+  "team": "player",
+  "race": "mantis_juv",
+  "equip": [],
+  "skills": [
+   "twin_slash",
+   "dodge_step",
+   "leg_sweep"
+  ],
+  "pet": true,
+  "short": "小螳",
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "troll_juv": {
+  "name": "小巨魔",
+  "team": "player",
+  "race": "troll_juv",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "frost_breath"
+  ],
+  "pet": true,
+  "short": "小巨",
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "witch_juv": {
+  "name": "小冰镜",
+  "team": "player",
+  "race": "witch_juv",
+  "equip": [],
+  "skills": [
+   "freeze",
+   "splash",
+   "heal"
+  ],
+  "pet": true,
+  "short": "小镜",
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "ally_spark": {
+  "name": "雷行者",
+  "team": "player",
+  "race": "human",
+  "equip": [
+   "copper_dagger",
+   "wet_cloak"
+  ],
+  "skills": [
+   "strike",
+   "dodge_step",
+   "bolt",
+   "splash",
+   "spark_field",
+   "analyze"
+  ],
+  "hp": 18,
+  "recruit": true,
+  "companion": true,
+  "tags": [
+   "lightning"
+  ],
+  "unlock_theme": "ruins",
+  "stats": {
+   "skill": 1,
+   "control": 3,
+   "intellect": 2,
+   "spirit": 1
+  }
+ },
+ "ally_warden": {
+  "name": "盾卫",
+  "team": "player",
+  "race": "human",
+  "equip": [
+   "plate",
+   "tower_shield"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance",
+   "guard",
+   "head_bash",
+   "heal",
+   "cleave",
+   "analyze"
+  ],
+  "hp": 34,
+  "recruit": true,
+  "companion": false,
+  "tags": [
+   "guard"
+  ],
+  "unlock_theme": "battlefield",
+  "stats": {
+   "skill": 1,
+   "control": 0,
+   "intellect": 1,
+   "spirit": 3
+  }
+ },
+ "ally_blade": {
+  "name": "疾刃",
+  "team": "player",
+  "race": "beastkin",
+  "equip": [
+   "rapier",
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "dodge_step",
+   "twin_slash",
+   "leg_sweep",
+   "cleave",
+   "analyze"
+  ],
+  "hp": 22,
+  "recruit": true,
+  "companion": true,
+  "tags": [
+   "physical"
+  ],
+  "unlock_theme": "battlefield",
+  "stats": {
+   "skill": 4,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "salamander": {
+  "name": "火蜥",
+  "team": "enemy",
+  "race": "salamander",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike",
+   "ward_vitals",
+   "flame",
+   "fireball"
+  ],
+  "ai": "melee",
+  "xp": 8,
+  "short": "火蜥",
+  "elite": true,
+  "stats": {
+   "skill": 2,
+   "control": 2,
+   "intellect": 1,
+   "spirit": 1
+  }
+ },
+ "mossback": {
+  "name": "苔背",
+  "team": "enemy",
+  "race": "mossback",
+  "equip": [
+   "bark"
+  ],
+  "skills": [
+   "strike",
+   "cover_ally",
+   "splash",
+   "mudwave"
+  ],
+  "ai": "melee",
+  "xp": 8,
+  "short": "苔背",
+  "elite": true,
+  "stats": {
+   "skill": 1,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 2
+  }
+ },
+ "crystal": {
+  "name": "晶傀",
+  "team": "enemy",
+  "race": "crystal",
+  "equip": [
+   "crystal_mail"
+  ],
+  "skills": [
+   "strike",
+   "ward_vitals",
+   "dark_bolt"
+  ],
+  "ai": "melee",
+  "xp": 9,
+  "short": "晶傀",
+  "elite": true,
+  "stats": {
+   "skill": 2,
+   "control": 1,
+   "intellect": 1,
+   "spirit": 1
+  }
+ },
+ "harpy": {
+  "name": "狂鸦",
+  "team": "enemy",
+  "race": "harpy",
+  "equip": [
+   "cloak"
+  ],
+  "skills": [
+   "strike",
+   "dodge_step",
+   "shoot",
+   "leg_sweep"
+  ],
+  "ai": "skirmish",
+  "xp": 8,
+  "short": "狂鸦",
+  "elite": true,
+  "stats": {
+   "skill": 2,
+   "control": 1,
+   "intellect": 0,
+   "spirit": 1
+  }
+ },
+ "copper_sentry": {
+  "name": "铜甲哨",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "copper_mail"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance"
+  ],
+  "ai": "melee",
+  "hp": 12,
+  "xp": 3,
+  "short": "铜哨",
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 0
+  }
+ },
+ "rubber_sentry": {
+  "name": "胶斗哨",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "rubber_cloak"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance"
+  ],
+  "ai": "melee",
+  "hp": 12,
+  "xp": 3,
+  "short": "胶哨",
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 0
+  }
+ },
+ "shell_sentry": {
+  "name": "甲壳哨",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "chitin"
+  ],
+  "skills": [
+   "strike",
+   "guard_stance"
+  ],
+  "ai": "melee",
+  "hp": 12,
+  "xp": 3,
+  "short": "壳哨",
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 0
+  }
+ },
+ "wisp": {
+  "name": "霜灵",
+  "team": "enemy",
+  "race": "wisp",
+  "equip": [],
+  "skills": [
+   "freeze",
+   "frost_breath"
+  ],
+  "ai": "caster",
+  "xp": 8,
+  "short": "霜灵",
+  "elite": true,
+  "stats": {
+   "skill": 1,
+   "control": 2,
+   "intellect": 2,
+   "spirit": 1
+  }
+ },
+ "training_drill": {
+  "name": "训练体",
+  "team": "enemy",
+  "race": "human",
+  "equip": [
+   "leather"
+  ],
+  "skills": [
+   "strike"
+  ],
+  "ai": "melee",
+  "hp": 11,
+  "xp": 2,
+  "short": "训练体",
+  "stats": {
+   "skill": 0,
+   "control": 0,
+   "intellect": 0,
+   "spirit": 0,
+   "power": -1
+  }
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "_doc": "装备。material→默认元素标签;cover=部位物防;mdef=魔防;tags额外;hooks高阶被动;skills装备期间获得的主动技;slot=armor|weapon|accessory;block_front=挡正面近战;bind_guard;drops=false不进掉落。stats=完好时加的三维(技巧/操控/智力等)。sockets=宝石孔数(没有=不能镶嵌;孔效果待定,只有孔位/镶嵌/取下/升级顺带修理)。",
+ "leather": {
+  "name": "皮甲",
+  "cover": {
+   "torso": 2
+  },
+  "weight": 5,
+  "material": "leather",
+  "mdef": 0,
+  "slot": "armor",
+  "sockets": 1
+ },
+ "plate": {
+  "name": "板甲",
+  "cover": {
+   "torso": 4,
+   "arm": 3
+  },
+  "weight": 20,
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 2
+ },
+ "helm": {
+  "name": "铁盔",
+  "cover": {
+   "head": 4
+  },
+  "weight": 5,
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 1
+ },
+ "bark": {
+  "name": "树皮",
+  "cover": {
+   "torso": 2,
+   "head": 2
+  },
+  "shatter": true,
+  "drops": false,
+  "weight": 3,
+  "material": "wood",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "flammable_gear"
+  ],
+  "sockets": 1
+ },
+ "robe": {
+  "name": "法袍",
+  "cover": {},
+  "weight": 1,
+  "material": "cloth",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "wet_absorb"
+  ],
+  "sockets": 1
+ },
+ "iron": {
+  "name": "铁甲",
+  "cover": {
+   "torso": 4,
+   "arm": 3,
+   "leg": 2
+  },
+  "weight": 25,
+  "tags": [
+   "conductive"
+  ],
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "sockets": 2
+ },
+ "oiled": {
+  "name": "浸油皮甲",
+  "cover": {
+   "torso": 2
+  },
+  "weight": 5,
+  "tags": [
+   "flammable_gear"
+  ],
+  "collide_mult": 0.5,
+  "material": "leather",
+  "mdef": 0,
+  "slot": "armor",
+  "sockets": 1
+ },
+ "shield": {
+  "name": "盾",
+  "cover": {
+   "torso": 1
+  },
+  "weight": 10,
+  "block_front": true,
+  "material": "wood",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "flammable_gear"
+  ],
+  "sockets": 1
+ },
+ "stone_face": {
+  "name": "石面",
+  "cover": {
+   "torso": 3,
+   "head": 3
+  },
+  "weight": 30,
+  "block_front": true,
+  "drops": false,
+  "material": "stone",
+  "mdef": 0,
+  "slot": "armor"
+ },
+ "bark_shield": {
+  "name": "树皮盾",
+  "cover": {},
+  "weight": 6,
+  "block_front": true,
+  "material": "wood",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "flammable_gear"
+  ]
+ },
+ "charm_boots": {
+  "name": "轻便靴",
+  "cover": {
+   "leg": 1
+  },
+  "weight": -10,
+  "material": "leather",
+  "mdef": 0,
+  "slot": "armor"
+ },
+ "gorget": {
+  "name": "护颈盔",
+  "cover": {
+   "head": 2
+  },
+  "weight": 4,
+  "bind_guard": [
+   "head"
+  ],
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 1
+ },
+ "gauntlets": {
+  "name": "臂甲",
+  "cover": {
+   "arm": 2
+  },
+  "weight": 4,
+  "bind_guard": [
+   "arm"
+  ],
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 1
+ },
+ "greaves": {
+  "name": "胫甲",
+  "cover": {
+   "leg": 2
+  },
+  "weight": 6,
+  "bind_guard": [
+   "leg"
+  ],
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 1
+ },
+ "holy_robe": {
+  "name": "圣袍",
+  "cover": {
+   "torso": 1
+  },
+  "weight": 2,
+  "heal_bonus": 2,
+  "material": "cloth",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "wet_absorb"
+  ],
+  "sockets": 1
+ },
+ "cloak": {
+  "name": "轻斗篷",
+  "cover": {},
+  "weight": 2,
+  "evade": 1,
+  "material": "cloth",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "wet_absorb"
+  ]
+ },
+ "general_plate": {
+  "name": "将军重铠",
+  "cover": {
+   "torso": 5,
+   "arm": 5,
+   "leg": 5
+  },
+  "weight": 40,
+  "drops": false,
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 2
+ },
+ "chitin": {
+  "name": "甲壳",
+  "cover": {
+   "torso": 2,
+   "arm": 1
+  },
+  "weight": 0,
+  "drops": false,
+  "material": "chitin",
+  "mdef": 0,
+  "slot": "armor",
+  "sockets": 1
+ },
+ "_doc_block": "block_front: 盾只挡面朝方向的物理近战;侧面/背后、远程、魔法、元素穿过。砸中记凹,再砸或破甲技击破;撬甲可撬掉已凹的盾。击破后覆盖部位裸露,或落到里层(与叠甲相同),并失去这面盾的材质。木盾怕火,铁盾(塔盾)导电。",
+ "copper_dagger": {
+  "name": "铜匕首",
+  "material": "copper",
+  "slot": "weapon",
+  "cover": {},
+  "weight": 2,
+  "mdef": 0,
+  "skills": [
+   "bolt"
+  ],
+  "desc": "导电短刃,装备期间可施放雷击",
+  "sockets": 1,
+  "strike_style": "thrust"
+ },
+ "storm_rod": {
+  "name": "雷杖",
+  "material": "copper",
+  "slot": "weapon",
+  "cover": {},
+  "weight": 3,
+  "mdef": 1,
+  "stats": {
+   "control": 1
+  },
+  "skills": [
+   "bolt"
+  ],
+  "hooks": {
+   "chain_lightning": 1
+  },
+  "desc": "高阶:雷击连锁+1",
+  "sockets": 1,
+  "strike_style": "thrust"
+ },
+ "firebrand": {
+  "name": "焰刃",
+  "material": "iron",
+  "slot": "weapon",
+  "cover": {},
+  "weight": 6,
+  "mdef": 0,
+  "stats": {
+   "skill": 1
+  },
+  "skills": [
+   "flame"
+  ],
+  "tags": [
+   "conductive"
+  ],
+  "desc": "附火武器",
+  "sockets": 1,
+  "strike_style": "slash"
+ },
+ "copper_mail": {
+  "name": "铜甲",
+  "cover": {
+   "torso": 2
+  },
+  "weight": 8,
+  "material": "copper",
+  "mdef": 0,
+  "slot": "armor",
+  "drops": false,
+  "desc": "干的时候挨雷会把雷引到旁边,火点不着"
+ },
+ "rubber_cloak": {
+  "name": "橡胶斗篷",
+  "material": "rubber",
+  "slot": "accessory",
+  "cover": {},
+  "weight": 3,
+  "mdef": 1,
+  "evade": 1,
+  "tags": [
+   "insulated"
+  ],
+  "desc": "绝缘,雷伤减半。湿身或雷落在露出的金属上就失效"
+ },
+ "wet_cloak": {
+  "name": "吸水斗篷",
+  "material": "cloth",
+  "slot": "accessory",
+  "cover": {},
+  "weight": 2,
+  "mdef": 0,
+  "tags": [
+   "wet_absorb"
+  ],
+  "desc": "踩水洼自动湿身"
+ },
+ "tower_shield": {
+  "name": "塔盾",
+  "material": "iron",
+  "slot": "accessory",
+  "cover": {
+   "torso": 1
+  },
+  "weight": 18,
+  "mdef": 0,
+  "block_front": true,
+  "tags": [
+   "conductive"
+  ],
+  "desc": "正面挡近战",
+  "sockets": 1
+ },
+ "blessed_staff": {
+  "name": "圣杖",
+  "material": "wood",
+  "slot": "weapon",
+  "cover": {},
+  "weight": 4,
+  "mdef": 2,
+  "stats": {
+   "intellect": 1
+  },
+  "skills": [
+   "heal"
+  ],
+  "hooks": {
+   "heal_bonus": 1
+  },
+  "tags": [
+   "flammable_gear"
+  ],
+  "sockets": 1,
+  "strike_style": "smash"
+ },
+ "silk_mail": {
+  "name": "丝甲",
+  "material": "cloth",
+  "slot": "armor",
+  "cover": {
+   "torso": 1,
+   "arm": 1
+  },
+  "weight": 2,
+  "mdef": 3,
+  "tags": [
+   "wet_absorb"
+  ],
+  "sockets": 1
+ },
+ "crystal_mail": {
+  "name": "晶甲",
+  "material": "stone",
+  "slot": "armor",
+  "cover": {
+   "torso": 2
+  },
+  "weight": 12,
+  "mdef": 5,
+  "drops": false,
+  "sockets": 1
+ },
+ "rapier": {
+  "name": "细剑",
+  "material": "iron",
+  "slot": "weapon",
+  "cover": {},
+  "weight": 3,
+  "mdef": 0,
+  "stats": {
+   "skill": 1
+  },
+  "skills": [
+   "twin_slash"
+  ],
+  "tags": [
+   "conductive"
+  ],
+  "sockets": 1,
+  "strike_style": "thrust"
+ },
+ "battered": {
+  "name": "破甲",
+  "cover": {
+   "torso": 2
+  },
+  "weight": 8,
+  "material": "iron",
+  "mdef": 0,
+  "slot": "armor",
+  "tags": [
+   "conductive"
+  ],
+  "drops": false,
+  "sockets": 0
+ }
+}
