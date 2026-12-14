@@ -1,0 +1,12 @@
+ts	phase	decision	why	evidence	result
+2026-11-12T12:14:06.852640+08:00	ground	选择独立 RPG 外层和原战斗复用	用数据模型分离永久成长与临时战斗，避免写到肉鸽状态	docs/rpg/design.md	open
+2026-11-12T12:15:21.970895+08:00	growth	在存储边界把 JSON 数字还原为整数	实测 JSON 数组的浮点 uid 会让穿戴与首胜查重失效	/workspace/rpg-v1-evidence/unit-growth.log	tests green
+2026-11-12T12:22:45.949948+08:00	ui	RPG 面板按钮透传拖滑事件	360x640 实测从按钮起手时 STOP 阻断滚动，PASS 保留点击且允许拖滑	/workspace/rpg-v1-evidence/render-layout.log	tests green
+2026-11-12T12:24:34.545051+08:00	verify	原规则、原冒烟、成长、四场通关、四进程与两尺寸渲染都通过	通过真实 Godot 和界面输入验证，而不是只看编译	/workspace/rpg-v1-evidence/final-suite.log	tests green
+2026-11-12T12:24:34.545093+08:00	review	只做单流复核，内部包等待试玩官	按任务禁止模型扇出，不冒称独立审查；deslop 技能不可用	docs/rpg/checkpoint.md	manual review pending
+2026-11-12T16:56:35.452488+08:00	start	开始技能成长第一批，保持现有工作树与v1包	不启动第二批，不增加原战斗分支判断	docs/rpg/stage1-checkpoint.md	open
+2026-11-12T17:02:43.417735+08:00	runtime	只在RPG子类延时与复开一次行动，分身仍交原Rules结算	原部位甲、环境和命中判定无需改动，额外行动不刷新移动	/workspace/rpg-v2-evidence/runtime.log	tests green
+2026-11-12T17:12:53.605423+08:00	ui	真实标题到三课首胜、升级晋升融合与分身按键链已运行	保留旧析构，统一cost，所有不可逆消耗先确认；鼠标拖滑与瞄准输入分开	/workspace/rpg-v2-evidence/render-journey.log	tests green; real phone untested
+2026-11-12T17:19:49.608008+08:00	narrow-ui	实录发现原固定顶栏的营地出屏，仅RPG子类重排并缩放原覆层	真实点击关闭装备与瞄准取消，并拖动长技能栏，保留原局部坐标判定	/workspace/rpg-v2-evidence/overlay-fixed.log	tests green; real phone untested
+2026-11-12T17:45:24.933343+08:00	world	选择独立20x16明敌世界，工具调用原水与撞击材质反应	保存位置和唯一发现，只有邻接主动二次确认接战；保留营地快捷目录	/workspace/rpg-v2-world-evidence/model-release.log	model green
+2026-11-12T17:45:24.933397+08:00	world-ui	真实地图输入绕路取宝、胜败撤退、两次重启与地图三演练晋升融合均通过	原第一批17项全绿，窄屏鼠标与原生触屏事件仿真通过，不冒称真机	/workspace/rpg-v2-world-evidence/ui-guard-final.log	source green; artifact pending
